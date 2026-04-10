@@ -1,0 +1,91 @@
+table channel_summary
+	lineageTag: 642a57c7-7503-4bac-afa1-b6cb1f6bf7ed
+
+	column category_name
+		dataType: string
+		lineageTag: 9c429047-dd93-4078-b5e7-acb2ea425450
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_videos
+		dataType: int64
+		formatString: 0
+		lineageTag: f76d7f85-cf39-4cd7-9438-1abb538093f2
+		summarizeBy: none
+		sourceColumn: total_videos
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_views
+		dataType: string
+		lineageTag: ea81b374-0374-436a-8410-2242297a84ca
+		summarizeBy: none
+		sourceColumn: total_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_likes
+		dataType: string
+		lineageTag: cebde779-0560-4dc8-b8ba-22d7d14590d6
+		summarizeBy: none
+		sourceColumn: total_likes
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_comments
+		dataType: string
+		lineageTag: 73f40f9b-f72b-43ed-9420-f9fd15c5fcea
+		summarizeBy: none
+		sourceColumn: total_comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_engagement_rate
+		dataType: string
+		lineageTag: 2f9b1abb-cbef-44fd-b006-8905b6fd1a53
+		summarizeBy: none
+		sourceColumn: avg_engagement_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_like_rate
+		dataType: string
+		lineageTag: a204681f-f204-41a7-bb97-d3afa27ca5d9
+		summarizeBy: none
+		sourceColumn: avg_like_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_positive_sentiment
+		dataType: string
+		lineageTag: f2eae577-5e36-46bf-b4e1-9cbe8c50ea04
+		summarizeBy: none
+		sourceColumn: avg_positive_sentiment
+
+		annotation SummarizationSetBy = Automatic
+
+	column peak_video_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 4dd2e000-980b-4149-bcb8-70f94b59872c
+		summarizeBy: none
+		sourceColumn: peak_video_views
+
+		annotation SummarizationSetBy = Automatic
+
+	partition channel_summary = m
+		mode: import
+		source =
+				let
+				    Source = Python.Execute("import duckdb#(lf)import pandas as pd#(lf)#(lf)con = duckdb.connect(""C:/Users/nikak/OneDrive/Desktop/analytics_pipeline/media_analytics/dev.duckdb"")#(lf)#(lf)df = con.execute(""select * from mart_channel_summary"").fetchdf()#(lf)#(lf)df"),
+				    df1 = Source{[Name="df"]}[Value],
+				    #"Changed Type" = Table.TransformColumnTypes(df1,{{"category_name", type text}, {"total_videos", Int64.Type}, {"total_views", type text}, {"total_likes", type text}, {"total_comments", type text}, {"avg_engagement_rate", type text}, {"avg_like_rate", type text}, {"avg_positive_sentiment", type text}, {"peak_video_views", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

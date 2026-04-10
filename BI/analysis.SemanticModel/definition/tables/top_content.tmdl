@@ -1,0 +1,100 @@
+table top_content
+	lineageTag: 3df288c1-dd5e-47ac-b643-bbccb2eb9c1f
+
+	column video_id
+		dataType: string
+		lineageTag: 980cc012-c19d-48ec-b9c7-6fb2beb08a2c
+		summarizeBy: none
+		sourceColumn: video_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column video_title
+		dataType: string
+		lineageTag: 5b8ed32e-2f0f-4ac1-8795-c37d314a7d84
+		summarizeBy: none
+		sourceColumn: video_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name
+		dataType: string
+		lineageTag: ea56aa64-7c3b-4a14-9002-214a0b6eb231
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column publish_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4514ee68-bf37-446b-a0eb-415e3ad1aadd
+		summarizeBy: none
+		sourceColumn: publish_date
+
+		variation Variation
+			isDefault
+			relationship: ce8717de-a919-4fc1-abec-388f7fa3cd49
+			defaultHierarchy: LocalDateTable_915b48c3-3663-4fea-ade2-f0d0fc9edf9c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column views
+		dataType: int64
+		formatString: 0
+		lineageTag: f3a1be47-6a34-48d5-ac92-f968e0832c40
+		summarizeBy: sum
+		sourceColumn: views
+
+		annotation SummarizationSetBy = Automatic
+
+	column likes
+		dataType: int64
+		formatString: 0
+		lineageTag: 4215d6cd-71ee-431e-83e0-fb8c0e3a81e9
+		summarizeBy: sum
+		sourceColumn: likes
+
+		annotation SummarizationSetBy = Automatic
+
+	column engagement_rate_pct
+		dataType: string
+		lineageTag: 34790297-5be7-4b7e-9a59-ba6e110b6315
+		summarizeBy: none
+		sourceColumn: engagement_rate_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column positive_sentiment_pct
+		dataType: string
+		lineageTag: e89cd195-9956-4daf-9e1e-b358fd0bb135
+		summarizeBy: none
+		sourceColumn: positive_sentiment_pct
+
+		annotation SummarizationSetBy = Automatic
+
+	column rank_in_category
+		dataType: int64
+		formatString: 0
+		lineageTag: 7882a1dc-a13a-46e6-8e5e-4c9d0188a685
+		summarizeBy: sum
+		sourceColumn: rank_in_category
+
+		annotation SummarizationSetBy = Automatic
+
+	partition top_content = m
+		mode: import
+		source =
+				let
+				    Source = Python.Execute("import duckdb#(lf)import pandas as pd#(lf)#(lf)con = duckdb.connect(""C:/Users/nikak/OneDrive/Desktop/analytics_pipeline/media_analytics/dev.duckdb"")#(lf)#(lf)df = con.execute(""select * from mart_top_content"").fetchdf()#(lf)#(lf)df"),
+				    df1 = Source{[Name="df"]}[Value],
+				    #"Changed Type" = Table.TransformColumnTypes(df1,{{"publish_date", type date}, {"likes", Int64.Type}, {"views", Int64.Type}, {"video_title", type text}, {"category_name", type text}, {"engagement_rate_pct", type text}, {"positive_sentiment_pct", type text}, {"rank_in_category", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

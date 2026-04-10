@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_videos
+    description: "Cleaned YouTube video stats"
+    columns:
+      - name: video_id
+        tests:
+          - not_null
+          - unique
+      - name: views
+        tests:
+          - not_null
+      - name: category_name
+        tests:
+          - not_null
+
+  - name: stg_comments
+    description: "Cleaned YouTube comments with sentiment"
+    columns:
+      - name: video_id
+        tests:
+          - not_null
+      - name: sentiment
+        tests:
+        - accepted_values:
+            arguments:
+              values: ['Positive', 'Negative', 'Neutral', 'Unknown']

@@ -1,0 +1,9 @@
+relationship ce8717de-a919-4fc1-abec-388f7fa3cd49
+	joinOnDateBehavior: datePartOnly
+	fromColumn: top_content.publish_date
+	toColumn: LocalDateTable_915b48c3-3663-4fea-ade2-f0d0fc9edf9c.Date
+
+relationship AutoDetected_219bf5e6-b9bf-4355-89bd-f36e088cdcea
+	fromColumn: top_content.category_name
+	toColumn: channel_summary.category_name
+

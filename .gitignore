@@ -1,0 +1,8 @@
+@"
+target/
+dbt_packages/
+logs/
+*.duckdb
+data/
+profiles.yml
+"@ | Out-File -FilePath .gitignore -Encoding UTF8

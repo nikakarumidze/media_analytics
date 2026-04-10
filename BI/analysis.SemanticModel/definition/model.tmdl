@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: ka-GE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["top_content","channel_summary"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table top_content
+ref table DateTableTemplate_2315340a-979d-402f-b018-cd70eeeaa89b
+ref table LocalDateTable_915b48c3-3663-4fea-ade2-f0d0fc9edf9c
+ref table channel_summary
+
+ref cultureInfo en-US
+
