@@ -6,7 +6,7 @@
     "y": 0,
     "z": 0,
     "height": 720.00416052700007,
-    "width": 1269.5931351304498,
+    "width": 1271,
     "tabOrder": 0
   },
   "visual": {
@@ -32,6 +32,21 @@
           ]
         }
       }
+    },
+    "visualContainerObjects": {
+      "lockAspect": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   },
