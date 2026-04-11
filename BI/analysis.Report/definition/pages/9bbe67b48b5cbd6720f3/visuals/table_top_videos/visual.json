@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "table_top_videos",
+  "position": {
+    "x": 40,
+    "y": 40,
+    "z": 1,
+    "height": 560,
+    "width": 780,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "top_content"
+                    }
+                  },
+                  "Property": "rank_in_category"
+                }
+              },
+              "queryRef": "top_content.rank_in_category",
+              "nativeQueryRef": "Rank"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "top_content"
+                    }
+                  },
+                  "Property": "video_title"
+                }
+              },
+              "queryRef": "top_content.video_title",
+              "nativeQueryRef": "Title"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "top_content"
+                    }
+                  },
+                  "Property": "category_name"
+                }
+              },
+              "queryRef": "top_content.category_name",
+              "nativeQueryRef": "Category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "top_content"
+                    }
+                  },
+                  "Property": "views"
+                }
+              },
+              "queryRef": "top_content.views",
+              "nativeQueryRef": "Views"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "top_content"
+                    }
+                  },
+                  "Property": "likes"
+                }
+              },
+              "queryRef": "top_content.likes",
+              "nativeQueryRef": "Likes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "top_content"
+                    }
+                  },
+                  "Property": "engagement_rate_pct"
+                }
+              },
+              "queryRef": "top_content.engagement_rate_pct",
+              "nativeQueryRef": "Engagement %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "top_content"
+                    }
+                  },
+                  "Property": "positive_sentiment_pct"
+                }
+              },
+              "queryRef": "top_content.positive_sentiment_pct",
+              "nativeQueryRef": "Positive Sentiment %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

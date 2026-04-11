@@ -43,24 +43,25 @@ table top_content
 
 	column views
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: f3a1be47-6a34-48d5-ac92-f968e0832c40
 		summarizeBy: sum
 		sourceColumn: views
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column likes
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 4215d6cd-71ee-431e-83e0-fb8c0e3a81e9
 		summarizeBy: sum
 		sourceColumn: likes
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column engagement_rate_pct
-		dataType: string
+		dataType: double
+		formatString: 0.00
 		lineageTag: 34790297-5be7-4b7e-9a59-ba6e110b6315
 		summarizeBy: none
 		sourceColumn: engagement_rate_pct
@@ -68,7 +69,8 @@ table top_content
 		annotation SummarizationSetBy = Automatic
 
 	column positive_sentiment_pct
-		dataType: string
+		dataType: double
+		formatString: 0.00
 		lineageTag: e89cd195-9956-4daf-9e1e-b358fd0bb135
 		summarizeBy: none
 		sourceColumn: positive_sentiment_pct
@@ -79,10 +81,10 @@ table top_content
 		dataType: int64
 		formatString: 0
 		lineageTag: 7882a1dc-a13a-46e6-8e5e-4c9d0188a685
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: rank_in_category
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	partition top_content = m
 		mode: import
@@ -90,7 +92,7 @@ table top_content
 				let
 				    Source = Python.Execute("import duckdb#(lf)import pandas as pd#(lf)#(lf)con = duckdb.connect(""C:/Users/nikak/OneDrive/Desktop/analytics_pipeline/media_analytics/dev.duckdb"")#(lf)#(lf)df = con.execute(""select * from mart_top_content"").fetchdf()#(lf)#(lf)df"),
 				    df1 = Source{[Name="df"]}[Value],
-				    #"Changed Type" = Table.TransformColumnTypes(df1,{{"publish_date", type date}, {"likes", Int64.Type}, {"views", Int64.Type}, {"video_title", type text}, {"category_name", type text}, {"engagement_rate_pct", type text}, {"positive_sentiment_pct", type text}, {"rank_in_category", Int64.Type}})
+				    #"Changed Type" = Table.TransformColumnTypes(df1,{{"video_id", type text}, {"video_title", type text}, {"category_name", type text}, {"publish_date", type date}, {"views", Int64.Type}, {"likes", Int64.Type}, {"engagement_rate_pct", type text}, {"positive_sentiment_pct", type text}, {"rank_in_category", Int64.Type}})
 				in
 				    #"Changed Type"
 

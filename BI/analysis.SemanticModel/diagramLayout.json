@@ -11,7 +11,7 @@
         {
           "location": {
             "x": 0,
-            "y": 60
+            "y": 62
           },
           "nodeIndex": "top_content",
           "size": {
@@ -23,12 +23,25 @@
         {
           "location": {
             "x": 284,
-            "y": 0
+            "y": 2
           },
           "nodeIndex": "channel_summary",
           "nodeLineageTag": "642a57c7-7503-4bac-afa1-b6cb1f6bf7ed",
           "size": {
             "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 568,
+            "y": 0
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+          "size": {
+            "height": 300,
             "width": 234
           },
           "zIndex": 0

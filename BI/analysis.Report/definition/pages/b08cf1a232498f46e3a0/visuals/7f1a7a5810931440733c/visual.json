@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "7f1a7a5810931440733c",
+  "position": {
+    "x": 9.9408858455404356,
+    "y": 0,
+    "z": 0,
+    "height": 720.00416052700007,
+    "width": 1269.5931351304498,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "htmlContent443BE3AD55E043BF878BED274D3A6855",
+    "query": {
+      "queryState": {
+        "content": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "HTML Dashboard"
+                }
+              },
+              "queryRef": "_Measures.HTML Dashboard",
+              "nativeQueryRef": "HTML Dashboard"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "73fd4949958e4def5270",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "HTML Dashboard"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

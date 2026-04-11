@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "table_channel_kpis",
+  "position": {
+    "x": 40,
+    "y": 360,
+    "z": 1,
+    "height": 300,
+    "width": 1200,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "channel_summary"
+                    }
+                  },
+                  "Property": "category_name"
+                }
+              },
+              "queryRef": "channel_summary.category_name",
+              "nativeQueryRef": "Category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "channel_summary"
+                    }
+                  },
+                  "Property": "total_videos"
+                }
+              },
+              "queryRef": "channel_summary.total_videos",
+              "nativeQueryRef": "Videos"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "channel_summary"
+                    }
+                  },
+                  "Property": "total_views"
+                }
+              },
+              "queryRef": "channel_summary.total_views",
+              "nativeQueryRef": "Views"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "channel_summary"
+                    }
+                  },
+                  "Property": "total_likes"
+                }
+              },
+              "queryRef": "channel_summary.total_likes",
+              "nativeQueryRef": "Likes"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "channel_summary"
+                    }
+                  },
+                  "Property": "avg_engagement_rate"
+                }
+              },
+              "queryRef": "channel_summary.avg_engagement_rate",
+              "nativeQueryRef": "Avg Engagement %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "channel_summary"
+                    }
+                  },
+                  "Property": "avg_positive_sentiment"
+                }
+              },
+              "queryRef": "channel_summary.avg_positive_sentiment",
+              "nativeQueryRef": "Positive Sentiment %"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "channel_summary"
+                    }
+                  },
+                  "Property": "peak_video_views"
+                }
+              },
+              "queryRef": "channel_summary.peak_video_views",
+              "nativeQueryRef": "Peak Views"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

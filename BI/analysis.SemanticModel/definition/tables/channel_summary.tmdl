@@ -11,15 +11,16 @@ table channel_summary
 
 	column total_videos
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: f76d7f85-cf39-4cd7-9438-1abb538093f2
-		summarizeBy: none
+		summarizeBy: sum
 		sourceColumn: total_videos
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column total_views
-		dataType: string
+		dataType: int64
+		formatString: #,0
 		lineageTag: ea81b374-0374-436a-8410-2242297a84ca
 		summarizeBy: none
 		sourceColumn: total_views
@@ -27,7 +28,8 @@ table channel_summary
 		annotation SummarizationSetBy = Automatic
 
 	column total_likes
-		dataType: string
+		dataType: int64
+		formatString: #,0
 		lineageTag: cebde779-0560-4dc8-b8ba-22d7d14590d6
 		summarizeBy: none
 		sourceColumn: total_likes
@@ -35,7 +37,8 @@ table channel_summary
 		annotation SummarizationSetBy = Automatic
 
 	column total_comments
-		dataType: string
+		dataType: int64
+		formatString: #,0
 		lineageTag: 73f40f9b-f72b-43ed-9420-f9fd15c5fcea
 		summarizeBy: none
 		sourceColumn: total_comments
@@ -43,7 +46,8 @@ table channel_summary
 		annotation SummarizationSetBy = Automatic
 
 	column avg_engagement_rate
-		dataType: string
+		dataType: double
+		formatString: 0.00
 		lineageTag: 2f9b1abb-cbef-44fd-b006-8905b6fd1a53
 		summarizeBy: none
 		sourceColumn: avg_engagement_rate
@@ -51,7 +55,8 @@ table channel_summary
 		annotation SummarizationSetBy = Automatic
 
 	column avg_like_rate
-		dataType: string
+		dataType: double
+		formatString: 0.00
 		lineageTag: a204681f-f204-41a7-bb97-d3afa27ca5d9
 		summarizeBy: none
 		sourceColumn: avg_like_rate
@@ -59,7 +64,8 @@ table channel_summary
 		annotation SummarizationSetBy = Automatic
 
 	column avg_positive_sentiment
-		dataType: string
+		dataType: double
+		formatString: 0.00
 		lineageTag: f2eae577-5e36-46bf-b4e1-9cbe8c50ea04
 		summarizeBy: none
 		sourceColumn: avg_positive_sentiment
@@ -68,12 +74,12 @@ table channel_summary
 
 	column peak_video_views
 		dataType: int64
-		formatString: 0
+		formatString: #,0
 		lineageTag: 4dd2e000-980b-4149-bcb8-70f94b59872c
-		summarizeBy: none
+		summarizeBy: max
 		sourceColumn: peak_video_views
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	partition channel_summary = m
 		mode: import
