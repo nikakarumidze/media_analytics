@@ -1,0 +1,94 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "scatter_engagement_vs_views",
+  "position": {
+    "x": 640,
+    "y": 440,
+    "z": 1,
+    "height": 260,
+    "width": 600,
+    "tabOrder": 9
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Details": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "top_content"
+                    }
+                  },
+                  "Property": "category_name"
+                }
+              },
+              "queryRef": "top_content.category_name",
+              "nativeQueryRef": "Category",
+              "active": true
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Top Content Total Likes"
+                }
+              },
+              "queryRef": "_Measures.Top Content Total Likes",
+              "nativeQueryRef": "Total Likes"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Top Content Total Views"
+                }
+              },
+              "queryRef": "_Measures.Top Content Total Views",
+              "nativeQueryRef": "Total Views",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Engagement Rate (Top Content)"
+                }
+              },
+              "queryRef": "_Measures.Avg Engagement Rate (Top Content)",
+              "nativeQueryRef": "Avg Engagement %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "line_views_trend",
+  "position": {
+    "x": 840,
+    "y": 160,
+    "z": 1,
+    "height": 260,
+    "width": 400,
+    "tabOrder": 7
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "top_content"
+                    }
+                  },
+                  "Property": "publish_date"
+                }
+              },
+              "queryRef": "top_content.publish_date",
+              "nativeQueryRef": "Publish Date",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Top Content Total Views"
+                }
+              },
+              "queryRef": "_Measures.Top Content Total Views",
+              "nativeQueryRef": "Total Views"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

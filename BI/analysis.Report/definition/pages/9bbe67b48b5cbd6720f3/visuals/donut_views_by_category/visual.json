@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-  "name": "bar_top_videos_views",
+  "name": "donut_views_by_category",
   "position": {
-    "x": 840,
-    "y": 40,
+    "x": 40,
+    "y": 160,
     "z": 1,
-    "height": 560,
-    "width": 400,
-    "tabOrder": 2
+    "height": 260,
+    "width": 380,
+    "tabOrder": 5
   },
   "visual": {
-    "visualType": "barChart",
+    "visualType": "donutChart",
     "query": {
       "queryState": {
         "Category": {
@@ -27,7 +27,7 @@
                 }
               },
               "queryRef": "top_content.category_name",
-              "nativeQueryRef": "category_name",
+              "nativeQueryRef": "Category",
               "active": true
             }
           ]
@@ -45,7 +45,7 @@
                   "Property": "Top Content Total Views"
                 }
               },
-              "queryRef": "Measures.Top Content Total Views",
+              "queryRef": "_Measures.Top Content Total Views",
               "nativeQueryRef": "Total Views"
             }
           ]
@@ -58,7 +58,7 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Measures"
+                    "Entity": "_Measures"
                   }
                 },
                 "Property": "Top Content Total Views"
