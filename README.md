@@ -54,7 +54,7 @@ data/comments.csv ──────► stg_comments─┘                      
 
 ## 📈 Data Lineage
 
-![dbt Lineage Graph](lineage.png)
+![dbt Lineage Graph](dbt_lineage.png)
 
 ## 🧱 Layers Explained
 
