@@ -32,39 +32,35 @@
             }
           ]
         },
-        "Size": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Top Content Total Likes"
-                }
-              },
-              "queryRef": "_Measures.Top Content Total Likes",
-              "nativeQueryRef": "Total Likes"
-            }
-          ]
+        "Tooltips": {
+          "projections": []
         },
         "X": {
           "projections": [
             {
               "field": {
-                "Measure": {
+                "HierarchyLevel": {
                   "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "top_content"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "publish_date"
+                        }
+                      },
+                      "Hierarchy": "Date Hierarchy"
                     }
                   },
-                  "Property": "Top Content Total Views"
+                  "Level": "Year"
                 }
               },
-              "queryRef": "_Measures.Top Content Total Views",
-              "nativeQueryRef": "Total Views",
+              "queryRef": "top_content.publish_date.Variation.Date Hierarchy.Year",
+              "nativeQueryRef": "publish_date Year",
               "active": true
             }
           ]
@@ -79,16 +75,101 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg Engagement Rate (Top Content)"
+                  "Property": "Top Content Total Likes"
                 }
               },
-              "queryRef": "_Measures.Avg Engagement Rate (Top Content)",
-              "nativeQueryRef": "Avg Engagement %"
+              "queryRef": "_Measures.Top Content Total Likes",
+              "nativeQueryRef": "Top Content Total Likes"
             }
           ]
         }
       }
     },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "logAxisScale": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "axisType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Categorical'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1dcb670420270dab00d0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "top_content"
+              }
+            },
+            "Property": "category_name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "5dbdfd369a07eb35101a",
+        "field": {
+          "HierarchyLevel": {
+            "Expression": {
+              "Hierarchy": {
+                "Expression": {
+                  "PropertyVariationSource": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "top_content"
+                      }
+                    },
+                    "Name": "Variation",
+                    "Property": "publish_date"
+                  }
+                },
+                "Hierarchy": "Date Hierarchy"
+              }
+            },
+            "Level": "Year"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "634add10782206990299",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Top Content Total Likes"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

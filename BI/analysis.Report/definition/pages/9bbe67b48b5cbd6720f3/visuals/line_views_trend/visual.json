@@ -28,7 +28,8 @@
               },
               "queryRef": "top_content.publish_date",
               "nativeQueryRef": "Publish Date",
-              "active": true
+              "active": true,
+              "displayName": "Publish Date"
             }
           ]
         },

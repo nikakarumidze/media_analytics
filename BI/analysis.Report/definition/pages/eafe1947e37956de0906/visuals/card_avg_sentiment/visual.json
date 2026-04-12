@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "card_avg_sentiment",
+  "position": {
+    "x": 1012,
+    "y": 75,
+    "z": 1,
+    "height": 90,
+    "width": 228,
+    "tabOrder": 6
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg Positive Sentiment"
+                }
+              },
+              "queryRef": "_Measures.Avg Positive Sentiment",
+              "nativeQueryRef": "AVG POSITIVE SENTIMENT"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

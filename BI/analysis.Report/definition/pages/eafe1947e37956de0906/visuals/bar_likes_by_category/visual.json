@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "bar_likes_by_category",
   "position": {
-    "x": 660,
-    "y": 40,
+    "x": 640,
+    "y": 185,
     "z": 1,
-    "height": 300,
-    "width": 580,
-    "tabOrder": 3
+    "height": 240,
+    "width": 620,
+    "tabOrder": 8
   },
   "visual": {
     "visualType": "barChart",
@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "channel_summary.category_name",
-              "nativeQueryRef": "category_name",
-              "active": true
+              "nativeQueryRef": "Category Name",
+              "active": true,
+              "displayName": "Category Name"
             }
           ]
         },
@@ -45,7 +46,7 @@
                   "Property": "Total Likes"
                 }
               },
-              "queryRef": "Measures.Total Likes",
+              "queryRef": "_Measures.Total Likes",
               "nativeQueryRef": "Total Likes"
             }
           ]

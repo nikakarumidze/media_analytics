@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "table_channel_kpis",
   "position": {
-    "x": 40,
-    "y": 360,
+    "x": 256.66666666666669,
+    "y": 446.66666666666669,
     "z": 1,
-    "height": 300,
-    "width": 1200,
-    "tabOrder": 2
+    "height": 260,
+    "width": 765,
+    "tabOrder": 9
   },
   "visual": {
     "visualType": "tableEx",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "channel_summary.category_name",
-              "nativeQueryRef": "Category"
+              "nativeQueryRef": "Category Name",
+              "displayName": "Category Name"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "channel_summary.total_videos",
-              "nativeQueryRef": "Videos"
+              "nativeQueryRef": "Total Videos",
+              "displayName": "Total Videos"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "channel_summary.total_views",
-              "nativeQueryRef": "Views"
+              "nativeQueryRef": "Total vews",
+              "displayName": "Total vews"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "channel_summary.total_likes",
-              "nativeQueryRef": "Likes"
+              "nativeQueryRef": "Total likes",
+              "displayName": "Total likes"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "channel_summary.avg_engagement_rate",
-              "nativeQueryRef": "Avg Engagement %"
+              "nativeQueryRef": "Avg. Engagement Rate",
+              "displayName": "Avg. Engagement Rate"
             },
             {
               "field": {
@@ -97,7 +102,8 @@
                 }
               },
               "queryRef": "channel_summary.avg_positive_sentiment",
-              "nativeQueryRef": "Positive Sentiment %"
+              "nativeQueryRef": "Avg. Positive Sentiment",
+              "displayName": "Avg. Positive Sentiment"
             },
             {
               "field": {
@@ -111,10 +117,29 @@
                 }
               },
               "queryRef": "channel_summary.peak_video_views",
-              "nativeQueryRef": "Peak Views"
+              "nativeQueryRef": "Peak Video Views",
+              "displayName": "Peak Video Views"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "channel_summary"
+                  }
+                },
+                "Property": "total_views"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
       }
     },
     "drillFilterOtherVisuals": true

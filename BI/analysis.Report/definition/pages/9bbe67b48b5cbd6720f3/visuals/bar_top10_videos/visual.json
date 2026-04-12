@@ -28,7 +28,27 @@
               },
               "queryRef": "top_content.video_title",
               "nativeQueryRef": "Video Title",
-              "active": true
+              "active": true,
+              "displayName": "Video Title"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "top_content"
+                    }
+                  },
+                  "Property": "category_name"
+                }
+              },
+              "queryRef": "top_content.category_name",
+              "nativeQueryRef": "Category Name",
+              "displayName": "Category Name"
             }
           ]
         },
@@ -47,24 +67,6 @@
               },
               "queryRef": "_Measures.Top Content Total Views",
               "nativeQueryRef": "Views"
-            }
-          ]
-        },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "top_content"
-                    }
-                  },
-                  "Property": "category_name"
-                }
-              },
-              "queryRef": "top_content.category_name",
-              "nativeQueryRef": "Category"
             }
           ]
         }

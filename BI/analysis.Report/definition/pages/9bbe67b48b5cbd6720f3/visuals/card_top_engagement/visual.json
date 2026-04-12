@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "card_top_engagement",
   "position": {
-    "x": 520,
-    "y": 40,
+    "x": 1019.8553414088871,
+    "y": 39.501439279921684,
     "z": 1,
-    "height": 100,
-    "width": 220,
+    "height": 100.54911816707337,
+    "width": 220.2504493183512,
     "tabOrder": 3
   },
   "visual": {

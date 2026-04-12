@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "top_content.category_name",
-              "nativeQueryRef": "Category",
-              "active": true
+              "nativeQueryRef": "Category Name",
+              "active": true,
+              "displayName": "Category Name"
             }
           ]
         },
