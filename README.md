@@ -33,8 +33,9 @@ media_analytics/
 │   ├── sentiment_label.sql
 │   └── engagement_rate.sql
 │
-├── powerbi/
-│   └── media_analytics.pbix       # Power BI dashboard file
+├── BI/                            # Power BI project files
+│   ├── analysis.Report/           # Report definition (PBIP format)
+│   └── analysis.SemanticModel/    # Data model and measures
 │
 ├── dbt_project.yml
 └── README.md
@@ -55,6 +56,8 @@ data/comments.csv ──────► stg_comments─┘                      
 ## 📈 Data Lineage
 
 ![dbt Lineage Graph](dbt_lineage.png)
+
+---
 
 ## 🧱 Layers Explained
 
@@ -167,17 +170,38 @@ dbt test
 
 ## 📊 Power BI Dashboard
 
-The `powerbi/media_analytics.pbix` file connects directly to the DuckDB database and visualises the mart layer.
+The Power BI report connects directly to the DuckDB database via Python and visualises the mart layer. The report is built in **PBIP format** (Power BI Project), which stores each visual as a separate JSON file — making it fully version-controllable in Git.
 
-**Dashboard pages:**
-- **Overview** — total views, likes, comments across all categories
-- **Category Performance** — engagement rate and sentiment by category
-- **Top Content** — top 10 videos per category with engagement metrics
-- **Sentiment Analysis** — positive vs negative comment trends
+![Dashboard](dashboard.png)
 
-**To refresh data in Power BI:**
-1. Run `dbt run` in terminal to update the mart tables
-2. Click **Refresh** in Power BI
+### Pages
+
+- **Dashboard** — top-level KPIs (total views, likes, comments, peak video, avg engagement), top 10 categories by views, top engagement rates, happiest audiences by sentiment, and top 5 videos
+- **Top Content** — KPI cards, donut/pie charts for views and likes share by category, views trend over time, top 10 videos bar chart, and engagement vs views scatter plot
+- **Channel Summary** — full category performance breakdown table with KPI cards and bar charts for engagement and likes by category
+
+### DAX Measures
+
+All aggregations are defined as DAX measures in a dedicated `_Measures` table, keeping the data tables clean:
+
+| Measure | Definition |
+|---|---|
+| Total Views | `SUM(channel_summary[total_views])` |
+| Total Likes | `SUM(channel_summary[total_likes])` |
+| Total Videos | `SUM(channel_summary[total_videos])` |
+| Avg Engagement Rate | `AVERAGE(channel_summary[avg_engagement_rate])` |
+| Avg Positive Sentiment | `AVERAGE(channel_summary[avg_positive_sentiment])` |
+| Like Rate % | `DIVIDE(total_likes, total_views) * 100` |
+| Top Content Total Views | `SUM(top_content[views])` |
+
+### Refreshing Data
+
+```bash
+# 1. Run dbt to update mart tables
+dbt run
+
+# 2. In Power BI Desktop click Refresh
+```
 
 ---
 
@@ -199,7 +223,7 @@ analytics_pipeline\Scripts\activate
 pip install dbt-core dbt-duckdb
 
 # Clone the project
-git clone https://github.com/yourusername/media-analytics.git
+git clone https://github.com/nikakarumidze/media_analytics.git
 cd media_analytics
 
 # Add raw data files to data/ folder
@@ -239,5 +263,5 @@ Source: [Kaggle - YouTube Dataset](https://www.kaggle.com)
 | dbt-core 1.11 | Data transformation & pipeline orchestration |
 | DuckDB | Local analytical database |
 | Python 3.12 | Runtime environment |
-| Power BI | Dashboard & visualisation |
+| Power BI (PBIP) | Dashboard & visualisation |
 | Git / GitHub | Version control |
