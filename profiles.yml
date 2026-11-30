@@ -1,0 +1,10 @@
+# Project-local profile: dbt reads profiles.yml from the working directory
+# first, so a fresh clone runs without editing ~/.dbt/profiles.yml.
+# DuckDB needs no credentials; the database file is created next to this file.
+media_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('MEDIA_ANALYTICS_DUCKDB_PATH', 'dev.duckdb') }}"
+      threads: 4

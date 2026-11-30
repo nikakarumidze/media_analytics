@@ -45,30 +45,30 @@ table channel_summary
 
 		annotation SummarizationSetBy = Automatic
 
-	column avg_engagement_rate
+	column engagement_rate_pct
 		dataType: double
 		formatString: 0.00
 		lineageTag: 2f9b1abb-cbef-44fd-b006-8905b6fd1a53
 		summarizeBy: none
-		sourceColumn: avg_engagement_rate
+		sourceColumn: engagement_rate_pct
 
 		annotation SummarizationSetBy = Automatic
 
-	column avg_like_rate
+	column like_rate_pct
 		dataType: double
 		formatString: 0.00
 		lineageTag: a204681f-f204-41a7-bb97-d3afa27ca5d9
 		summarizeBy: none
-		sourceColumn: avg_like_rate
+		sourceColumn: like_rate_pct
 
 		annotation SummarizationSetBy = Automatic
 
-	column avg_positive_sentiment
+	column positive_sentiment_pct
 		dataType: double
 		formatString: 0.00
 		lineageTag: f2eae577-5e36-46bf-b4e1-9cbe8c50ea04
 		summarizeBy: none
-		sourceColumn: avg_positive_sentiment
+		sourceColumn: positive_sentiment_pct
 
 		annotation SummarizationSetBy = Automatic
 
@@ -81,15 +81,35 @@ table channel_summary
 
 		annotation SummarizationSetBy = User
 
+	column total_rated_comments
+		dataType: int64
+		formatString: #,0
+		lineageTag: 26b8c4c1-26c5-49d1-abc2-c86fa82c2804
+		summarizeBy: sum
+		sourceColumn: total_rated_comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_positive_comments
+		dataType: int64
+		formatString: #,0
+		lineageTag: a1ee4c81-dc72-4173-a93d-1f43757e307a
+		summarizeBy: sum
+		sourceColumn: total_positive_comments
+
+		annotation SummarizationSetBy = Automatic
+
 	partition channel_summary = m
 		mode: import
 		source =
 				let
-				    Source = Python.Execute("import duckdb#(lf)import pandas as pd#(lf)#(lf)con = duckdb.connect(""C:/Users/nikak/OneDrive/Desktop/analytics_pipeline/media_analytics/dev.duckdb"")#(lf)#(lf)df = con.execute(""select * from mart_channel_summary"").fetchdf()#(lf)#(lf)df"),
+				    // DuckDBPath is a model parameter: set it once in Transform data > Edit parameters
+				    Source = Python.Execute("import duckdb#(lf)con = duckdb.connect(r'" & DuckDBPath & "', read_only=True)#(lf)df = con.execute('select * from mart_channel_summary').fetchdf()#(lf)con.close()"),
 				    df1 = Source{[Name="df"]}[Value],
-				    #"Changed Type" = Table.TransformColumnTypes(df1,{{"category_name", type text}, {"total_videos", Int64.Type}, {"total_views", type text}, {"total_likes", type text}, {"total_comments", type text}, {"avg_engagement_rate", type text}, {"avg_like_rate", type text}, {"avg_positive_sentiment", type text}, {"peak_video_views", Int64.Type}})
+				    #"Changed Type" = Table.TransformColumnTypes(df1,{{"category_name", type text}, {"total_videos", Int64.Type}, {"total_views", Int64.Type}, {"total_likes", Int64.Type}, {"total_comments", Int64.Type}, {"total_rated_comments", Int64.Type}, {"total_positive_comments", Int64.Type}, {"engagement_rate_pct", type number}, {"like_rate_pct", type number}, {"positive_sentiment_pct", type number}, {"peak_video_views", Int64.Type}}, "en-US"),
+				    #"Cleaned Text" = Table.TransformColumns(#"Changed Type", {{"category_name", each Text.Trim(Text.Clean(_)), type text}})
 				in
-				    #"Changed Type"
+				    #"Cleaned Text"
 
 	annotation PBI_NavigationStepName = Navigation
 

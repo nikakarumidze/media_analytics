@@ -1912,162 +1912,79 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "channel_summary.avg_engagement_rate": {
+			    "channel_summary.total_rated_comment": {
 			      "Definition": {
 			        "Binding": {
 			          "ConceptualEntity": "channel_summary",
-			          "ConceptualProperty": "avg_engagement_rate"
+			          "ConceptualProperty": "total_rated_comments"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "avg engagement rate": {
+			          "total rated comment": {
 			            "State": "Generated"
 			          }
 			        },
 			        {
-			          "avg_engagement_rate": {
+			          "total_rated_comments": {
 			            "Type": "Noun",
 			            "State": "Generated",
 			            "Weight": 0.99
 			          }
 			        },
 			        {
-			          "average engagement rate": {
+			          "total rated clarification": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.591
+			            "Weight": 0.762
 			          }
 			        },
 			        {
-			          "avg engagement degree": {
+			          "total rated commentary": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.508
+			            "Weight": 0.762
 			          }
 			        },
 			        {
-			          "avg engagement frequency": {
+			          "total rated explanation": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.508
+			            "Weight": 0.762
 			          }
 			        },
 			        {
-			          "avg engagement percentage": {
+			          "total rated feedback": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.508
+			            "Weight": 0.762
 			          }
 			        },
 			        {
-			          "avg engagement ratio": {
+			          "total rated observation": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.508
+			            "Weight": 0.762
 			          }
 			        },
 			        {
-			          "avg engagement quotient": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.508
-			          }
-			        },
-			        {
-			          "avg engagement amount": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.492
-			          }
-			        },
-			        {
-			          "avg engagement proportion": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.492
-			          }
-			        },
-			        {
-			          "avg engagement speed": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.492
-			          }
-			        },
-			        {
-			          "avg engagement level": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.492
-			          }
-			        },
-			        {
-			          "Avg. Engagement Rate": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
-			          }
-			        }
-			      ]
-			    },
-			    "channel_summary.avg_like_rate": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "channel_summary",
-			          "ConceptualProperty": "avg_like_rate"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "avg like rate": {
-			            "State": "Generated"
-			          }
-			        },
-			        {
-			          "avg_like_rate": {
-			            "Type": "Noun",
-			            "State": "Generated",
-			            "Weight": 0.99
-			          }
-			        },
-			        {
-			          "average like rate": {
+			          "total rated note": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -2075,32 +1992,9 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.739
 			          }
-			        }
-			      ]
-			    },
-			    "channel_summary.avg_positive_sentiment": {
-			      "Definition": {
-			        "Binding": {
-			          "ConceptualEntity": "channel_summary",
-			          "ConceptualProperty": "avg_positive_sentiment"
-			        }
-			      },
-			      "State": "Generated",
-			      "Terms": [
-			        {
-			          "avg positive sentiment": {
-			            "State": "Generated"
-			          }
 			        },
 			        {
-			          "avg_positive_sentiment": {
-			            "Type": "Noun",
-			            "State": "Generated",
-			            "Weight": 0.99
-			          }
-			        },
-			        {
-			          "average positive sentiment": {
+			          "aggregate rated comment": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -2110,7 +2004,63 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "avg positive sentimentality": {
+			          "overall rated comment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.591
+			          }
+			        }
+			      ]
+			    },
+			    "channel_summary.positive_sentiment_pct": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "channel_summary",
+			          "ConceptualProperty": "positive_sentiment_pct"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "positive sentiment pct": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "positive_sentiment_pct": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "channel_summary.like_rate_pct": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "channel_summary",
+			          "ConceptualProperty": "like_rate_pct"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "like rate pct": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "like_rate_pct": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "like degree pct": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -2120,7 +2070,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "avg positive mawkishness": {
+			          "like frequency pct": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -2130,7 +2080,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "avg positive soppiness": {
+			          "like percentage pct": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -2140,7 +2090,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "avg positive romanticism": {
+			          "like ratio pct": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -2150,7 +2100,17 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "avg positive gush": {
+			          "like quotient pct": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "like amount pct": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -2160,7 +2120,7 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "avg positive corn": {
+			          "like proportion pct": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
@@ -2170,43 +2130,33 @@ cultureInfo en-US
 			          }
 			        },
 			        {
-			          "avg positive emotion": {
+			          "like speed pct": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.482
+			            "Weight": 0.492
 			          }
 			        },
 			        {
-			          "avg positive response": {
+			          "like level pct": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.482
+			            "Weight": 0.492
 			          }
 			        },
 			        {
-			          "avg positive reaction": {
+			          "like scale pct": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.482
-			          }
-			        },
-			        {
-			          "Avg. Positive Sentiment": {
-			            "State": "Suggested",
-			            "Source": {
-			              "Type": "External",
-			              "Agent": "PowerBI.VisualColumnRename"
-			            },
-			            "Weight": 0.9
+			            "Weight": 0.492
 			          }
 			        }
 			      ]
@@ -2969,234 +2919,154 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "entity__measure.avg_engagement_rate": {
+			    "channel_summary.engagement_rate_pct": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "Avg Engagement Rate"
+			          "ConceptualEntity": "channel_summary",
+			          "ConceptualProperty": "engagement_rate_pct"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "avg engagement rate": {
+			          "engagement rate pct": {
 			            "State": "Generated"
 			          }
 			        },
 			        {
-			          "average engagement rate": {
+			          "engagement_rate_pct": {
 			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.591
-			          }
-			        },
-			        {
-			          "avg engagement degree": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.508
-			          }
-			        },
-			        {
-			          "avg engagement frequency": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.508
-			          }
-			        },
-			        {
-			          "avg engagement percentage": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.508
-			          }
-			        },
-			        {
-			          "avg engagement ratio": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.508
-			          }
-			        },
-			        {
-			          "avg engagement quotient": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.508
-			          }
-			        },
-			        {
-			          "avg engagement amount": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.492
-			          }
-			        },
-			        {
-			          "avg engagement proportion": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.492
-			          }
-			        },
-			        {
-			          "avg engagement speed": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.492
-			          }
-			        },
-			        {
-			          "avg engagement level": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.492
+			            "State": "Generated",
+			            "Weight": 0.99
 			          }
 			        }
 			      ]
 			    },
-			    "entity__measure.avg_positive_sentiment": {
+			    "top_content.positive_comment": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "Avg Positive Sentiment"
+			          "ConceptualEntity": "top_content",
+			          "ConceptualProperty": "positive_comments"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "avg positive sentiment": {
+			          "positive comment": {
 			            "State": "Generated"
 			          }
 			        },
 			        {
-			          "average positive sentiment": {
+			          "positive_comments": {
 			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.591
+			            "State": "Generated",
+			            "Weight": 0.99
 			          }
 			        },
 			        {
-			          "avg positive sentimentality": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.508
+			          "comment": {
+			            "State": "Generated",
+			            "Weight": 0.97
 			          }
 			        },
 			        {
-			          "avg positive mawkishness": {
+			          "positive clarification": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.508
+			            "Weight": 0.75
 			          }
 			        },
 			        {
-			          "avg positive soppiness": {
+			          "positive commentary": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.508
+			            "Weight": 0.75
 			          }
 			        },
 			        {
-			          "avg positive romanticism": {
+			          "positive explanation": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.508
+			            "Weight": 0.75
 			          }
 			        },
 			        {
-			          "avg positive gush": {
+			          "positive feedback": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.492
+			            "Weight": 0.75
 			          }
 			        },
 			        {
-			          "avg positive corn": {
+			          "positive observation": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.492
+			            "Weight": 0.75
 			          }
 			        },
 			        {
-			          "avg positive emotion": {
+			          "clarification": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.482
+			            "Weight": 0.736
 			          }
 			        },
 			        {
-			          "avg positive response": {
+			          "commentary": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.482
+			            "Weight": 0.736
 			          }
 			        },
 			        {
-			          "avg positive reaction": {
+			          "explanation": {
 			            "Type": "Noun",
 			            "State": "Suggested",
 			            "Source": {
 			              "Agent": "Thesaurus"
 			            },
-			            "Weight": 0.482
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "feedback": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "observation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
 			          }
 			        }
 			      ]
@@ -3585,46 +3455,224 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "entity__measure.avg_engagement_rate_top_content": {
+			    "top_content.rated_comment": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "Avg Engagement Rate (Top Content)"
+			          "ConceptualEntity": "top_content",
+			          "ConceptualProperty": "rated_comments"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "avg engagement rate (top content)": {
+			          "rated comment": {
 			            "State": "Generated"
 			          }
 			        },
 			        {
-			          "avg engagement rate": {
+			          "rated_comments": {
+			            "Type": "Noun",
 			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "comment": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "rated clarification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
 			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "rated commentary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "rated explanation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "rated feedback": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "rated observation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.75
+			          }
+			        },
+			        {
+			          "clarification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "commentary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "explanation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "feedback": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "observation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
 			          }
 			        }
 			      ]
 			    },
-			    "entity__measure.avg_positive_sentiment_top_content": {
+			    "top_content.comment_count": {
 			      "Definition": {
 			        "Binding": {
-			          "ConceptualEntity": "_Measures",
-			          "ConceptualProperty": "Avg Positive Sentiment (Top Content)"
+			          "ConceptualEntity": "top_content",
+			          "ConceptualProperty": "comment_count"
 			        }
 			      },
 			      "State": "Generated",
 			      "Terms": [
 			        {
-			          "avg positive sentiment (top content)": {
+			          "comment count": {
 			            "State": "Generated"
 			          }
 			        },
 			        {
-			          "avg positive sentiment": {
+			          "comment_count": {
+			            "Type": "Noun",
 			            "State": "Generated",
-			            "Weight": 0.75
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "comment amount": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.727
+			          }
+			        },
+			        {
+			          "clarification count": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "commentary count": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "explanation count": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "feedback count": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "observation count": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.6
+			          }
+			        },
+			        {
+			          "note count": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.582
 			          }
 			        }
 			      ]
@@ -3651,16 +3699,6 @@ cultureInfo en-US
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.762
-			          }
-			        },
-			        {
-			          "like rate pct": {
-			            "Type": "Noun",
-			            "State": "Suggested",
-			            "Source": {
-			              "Agent": "Thesaurus"
-			            },
-			            "Weight": 0.739
 			          }
 			        },
 			        {
@@ -3742,6 +3780,16 @@ cultureInfo en-US
 			            },
 			            "Weight": 0.492
 			          }
+			        },
+			        {
+			          "like level %": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
 			        }
 			      ]
 			    },
@@ -3806,174 +3854,234 @@ cultureInfo en-US
 			          }
 			        }
 			      ]
+			    },
+			    "channel_summary.total_positive_comment": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "channel_summary",
+			          "ConceptualProperty": "total_positive_comments"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "total positive comment": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "total_positive_comments": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "comment": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        },
+			        {
+			          "total positive clarification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "total positive commentary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "total positive explanation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "total positive feedback": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "total positive observation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        },
+			        {
+			          "total positive note": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.739
+			          }
+			        },
+			        {
+			          "clarification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "commentary": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "explanation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "feedback": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        }
+			      ]
+			    },
+			    "entity__measure.engagement_rate_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Engagement Rate %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "engagement rate %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "engagement rate percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        }
+			      ]
+			    },
+			    "entity__measure.positive_sentiment_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Positive Sentiment %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "positive sentiment %": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "positive sentiment percentage": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.762
+			          }
+			        }
+			      ]
+			    },
+			    "entity__measure.engagement_rate__top_content": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Engagement Rate % (Top Content)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "engagement rate % (top content)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "engagement rate %": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
+			    },
+			    "entity__measure.positive_sentiment__top_content": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Measures",
+			          "ConceptualProperty": "Positive Sentiment % (Top Content)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "positive sentiment % (top content)": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "positive sentiment %": {
+			            "State": "Generated",
+			            "Weight": 0.75
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
-			    "top_content_publish_date_date_hierarchy_has_top_content_publish_date_day": {
-			      "Binding": {
-			        "ConceptualEntity": "top_content"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "top_content.publish_date.date_hierarchy": {
-			          "Target": {
-			            "Entity": "top_content.publish_date.date_hierarchy"
-			          }
-			        },
-			        "top_content.publish_date.day": {
-			          "Target": {
-			            "Entity": "top_content.publish_date.day"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "top_content.publish_date.date_hierarchy"
-			            },
-			            "Object": {
-			              "Role": "top_content.publish_date.day"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "publish_date_hierarchy_have_publish_day"
-			        }
-			      ]
-			    },
-			    "top_content_publish_date_date_hierarchy_has_top_content_publish_date_month": {
-			      "Binding": {
-			        "ConceptualEntity": "top_content"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "top_content.publish_date.date_hierarchy": {
-			          "Target": {
-			            "Entity": "top_content.publish_date.date_hierarchy"
-			          }
-			        },
-			        "top_content.publish_date.month": {
-			          "Target": {
-			            "Entity": "top_content.publish_date.month"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "top_content.publish_date.date_hierarchy"
-			            },
-			            "Object": {
-			              "Role": "top_content.publish_date.month"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "publish_date_hierarchy_have_publish_month"
-			        }
-			      ]
-			    },
-			    "top_content_publish_date_date_hierarchy_has_top_content_publish_date_quarter": {
-			      "Binding": {
-			        "ConceptualEntity": "top_content"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "top_content.publish_date.date_hierarchy": {
-			          "Target": {
-			            "Entity": "top_content.publish_date.date_hierarchy"
-			          }
-			        },
-			        "top_content.publish_date.quarter": {
-			          "Target": {
-			            "Entity": "top_content.publish_date.quarter"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "top_content.publish_date.date_hierarchy"
-			            },
-			            "Object": {
-			              "Role": "top_content.publish_date.quarter"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "publish_date_hierarchy_have_publish_quarter"
-			        }
-			      ]
-			    },
-			    "top_content_publish_date_date_hierarchy_has_top_content_publish_date_year": {
-			      "Binding": {
-			        "ConceptualEntity": "top_content"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "top_content.publish_date.date_hierarchy": {
-			          "Target": {
-			            "Entity": "top_content.publish_date.date_hierarchy"
-			          }
-			        },
-			        "top_content.publish_date.year": {
-			          "Target": {
-			            "Entity": "top_content.publish_date.year"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "top_content.publish_date.date_hierarchy"
-			            },
-			            "Object": {
-			              "Role": "top_content.publish_date.year"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "publish_date_hierarchy_have_publish_year"
-			        }
-			      ]
-			    },
-			    "top_content_publish_date_has_date_hierarchy": {
-			      "Binding": {
-			        "ConceptualEntity": "top_content"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "top_content.publish_date": {
-			          "Target": {
-			            "Entity": "top_content.publish_date"
-			          }
-			        },
-			        "top_content.publish_date.date_hierarchy": {
-			          "Target": {
-			            "Entity": "top_content.publish_date.date_hierarchy"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "top_content.publish_date"
-			            },
-			            "Object": {
-			              "Role": "top_content.publish_date.date_hierarchy"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "publish_date_have_publish_date_hierarchy"
-			        }
-			      ]
-			    },
 			    "top_content_has_channel_summary": {
 			      "Binding": {
 			        "ConceptualEntity": "top_content"
@@ -4024,6 +4132,171 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "channel_summaries_have_top_contents"
+			        }
+			      ]
+			    },
+			    "top_content_has_entity__measure_positive_sentiment__top_content": {
+			      "Binding": {
+			        "ConceptualEntity": "top_content"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "top_content": {
+			          "Target": {
+			            "Entity": "top_content"
+			          }
+			        },
+			        "entity__measure.positive_sentiment__top_content": {
+			          "Target": {
+			            "Entity": "entity__measure.positive_sentiment__top_content"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "top_content"
+			            },
+			            "Object": {
+			              "Role": "entity__measure.positive_sentiment__top_content"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "top_contents_have_positive_sentiment__top_content"
+			        }
+			      ]
+			    },
+			    "top_content_has_entity__measure_engagement_rate__top_content": {
+			      "Binding": {
+			        "ConceptualEntity": "top_content"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "top_content": {
+			          "Target": {
+			            "Entity": "top_content"
+			          }
+			        },
+			        "entity__measure.engagement_rate__top_content": {
+			          "Target": {
+			            "Entity": "entity__measure.engagement_rate__top_content"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "top_content"
+			            },
+			            "Object": {
+			              "Role": "entity__measure.engagement_rate__top_content"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "top_contents_have_engagement_rate__top_content"
+			        }
+			      ]
+			    },
+			    "channel_summary_has_entity__measure_positive_sentiment_": {
+			      "Binding": {
+			        "ConceptualEntity": "channel_summary"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "channel_summary": {
+			          "Target": {
+			            "Entity": "channel_summary"
+			          }
+			        },
+			        "entity__measure.positive_sentiment_": {
+			          "Target": {
+			            "Entity": "entity__measure.positive_sentiment_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "channel_summary"
+			            },
+			            "Object": {
+			              "Role": "entity__measure.positive_sentiment_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "channel_summaries_have_positive_sentiment_"
+			        }
+			      ]
+			    },
+			    "channel_summary_has_entity__measure_engagement_rate_": {
+			      "Binding": {
+			        "ConceptualEntity": "channel_summary"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "channel_summary": {
+			          "Target": {
+			            "Entity": "channel_summary"
+			          }
+			        },
+			        "entity__measure.engagement_rate_": {
+			          "Target": {
+			            "Entity": "entity__measure.engagement_rate_"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "channel_summary"
+			            },
+			            "Object": {
+			              "Role": "entity__measure.engagement_rate_"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "channel_summaries_have_engagement_rate_"
+			        }
+			      ]
+			    },
+			    "channel_summary_has_total_positive_comment": {
+			      "Binding": {
+			        "ConceptualEntity": "channel_summary"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "channel_summary": {
+			          "Target": {
+			            "Entity": "channel_summary"
+			          }
+			        },
+			        "channel_summary.total_positive_comment": {
+			          "Target": {
+			            "Entity": "channel_summary.total_positive_comment"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "channel_summary"
+			            },
+			            "Object": {
+			              "Role": "channel_summary.total_positive_comment"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "channel_summaries_have_total_positive_comments"
 			        }
 			      ]
 			    },
@@ -4093,7 +4366,7 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "top_content_has_entity__measure_avg_positive_sentiment_top_content": {
+			    "top_content_has_comment_count": {
 			      "Binding": {
 			        "ConceptualEntity": "top_content"
 			      },
@@ -4104,9 +4377,9 @@ cultureInfo en-US
 			            "Entity": "top_content"
 			          }
 			        },
-			        "entity__measure.avg_positive_sentiment_top_content": {
+			        "top_content.comment_count": {
 			          "Target": {
-			            "Entity": "entity__measure.avg_positive_sentiment_top_content"
+			            "Entity": "top_content.comment_count"
 			          }
 			        }
 			      },
@@ -4117,16 +4390,16 @@ cultureInfo en-US
 			              "Role": "top_content"
 			            },
 			            "Object": {
-			              "Role": "entity__measure.avg_positive_sentiment_top_content"
+			              "Role": "top_content.comment_count"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "top_contents_have_avg_positive_sentiment_top_content"
+			          "ID": "top_contents_have_comment_counts"
 			        }
 			      ]
 			    },
-			    "top_content_has_entity__measure_avg_engagement_rate_top_content": {
+			    "top_content_has_rated_comment": {
 			      "Binding": {
 			        "ConceptualEntity": "top_content"
 			      },
@@ -4137,9 +4410,9 @@ cultureInfo en-US
 			            "Entity": "top_content"
 			          }
 			        },
-			        "entity__measure.avg_engagement_rate_top_content": {
+			        "top_content.rated_comment": {
 			          "Target": {
-			            "Entity": "entity__measure.avg_engagement_rate_top_content"
+			            "Entity": "top_content.rated_comment"
 			          }
 			        }
 			      },
@@ -4150,12 +4423,12 @@ cultureInfo en-US
 			              "Role": "top_content"
 			            },
 			            "Object": {
-			              "Role": "entity__measure.avg_engagement_rate_top_content"
+			              "Role": "top_content.rated_comment"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "top_contents_have_avg_engagement_rate_top_content"
+			          "ID": "top_contents_have_rated_comments"
 			        }
 			      ]
 			    },
@@ -4258,20 +4531,20 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "channel_summary_has_entity__measure_avg_positive_sentiment": {
+			    "top_content_has_positive_comment": {
 			      "Binding": {
-			        "ConceptualEntity": "channel_summary"
+			        "ConceptualEntity": "top_content"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "channel_summary": {
+			        "top_content": {
 			          "Target": {
-			            "Entity": "channel_summary"
+			            "Entity": "top_content"
 			          }
 			        },
-			        "entity__measure.avg_positive_sentiment": {
+			        "top_content.positive_comment": {
 			          "Target": {
-			            "Entity": "entity__measure.avg_positive_sentiment"
+			            "Entity": "top_content.positive_comment"
 			          }
 			        }
 			      },
@@ -4279,19 +4552,19 @@ cultureInfo en-US
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "channel_summary"
+			              "Role": "top_content"
 			            },
 			            "Object": {
-			              "Role": "entity__measure.avg_positive_sentiment"
+			              "Role": "top_content.positive_comment"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "channel_summaries_have_avg_positive_sentiment"
+			          "ID": "top_contents_have_positive_comments"
 			        }
 			      ]
 			    },
-			    "channel_summary_has_entity__measure_avg_engagement_rate": {
+			    "channel_summary_has_engagement_rate_pct": {
 			      "Binding": {
 			        "ConceptualEntity": "channel_summary"
 			      },
@@ -4302,9 +4575,9 @@ cultureInfo en-US
 			            "Entity": "channel_summary"
 			          }
 			        },
-			        "entity__measure.avg_engagement_rate": {
+			        "channel_summary.engagement_rate_pct": {
 			          "Target": {
-			            "Entity": "entity__measure.avg_engagement_rate"
+			            "Entity": "channel_summary.engagement_rate_pct"
 			          }
 			        }
 			      },
@@ -4315,12 +4588,12 @@ cultureInfo en-US
 			              "Role": "channel_summary"
 			            },
 			            "Object": {
-			              "Role": "entity__measure.avg_engagement_rate"
+			              "Role": "channel_summary.engagement_rate_pct"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "channel_summaries_have_avg_engagement_rate"
+			          "ID": "channel_summaries_have_engagement_rate_pcts"
 			        }
 			      ]
 			    },
@@ -4522,7 +4795,7 @@ cultureInfo en-US
 			        }
 			      ]
 			    },
-			    "channel_summary_has_avg_positive_sentiment": {
+			    "channel_summary_has_like_rate_pct": {
 			      "Binding": {
 			        "ConceptualEntity": "channel_summary"
 			      },
@@ -4533,9 +4806,9 @@ cultureInfo en-US
 			            "Entity": "channel_summary"
 			          }
 			        },
-			        "channel_summary.avg_positive_sentiment": {
+			        "channel_summary.like_rate_pct": {
 			          "Target": {
-			            "Entity": "channel_summary.avg_positive_sentiment"
+			            "Entity": "channel_summary.like_rate_pct"
 			          }
 			        }
 			      },
@@ -4546,16 +4819,16 @@ cultureInfo en-US
 			              "Role": "channel_summary"
 			            },
 			            "Object": {
-			              "Role": "channel_summary.avg_positive_sentiment"
+			              "Role": "channel_summary.like_rate_pct"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "channel_summaries_have_avg_positive_sentiments"
+			          "ID": "channel_summaries_have_like_rate_pct"
 			        }
 			      ]
 			    },
-			    "channel_summary_has_avg_like_rate": {
+			    "channel_summary_has_positive_sentiment_pct": {
 			      "Binding": {
 			        "ConceptualEntity": "channel_summary"
 			      },
@@ -4566,9 +4839,9 @@ cultureInfo en-US
 			            "Entity": "channel_summary"
 			          }
 			        },
-			        "channel_summary.avg_like_rate": {
+			        "channel_summary.positive_sentiment_pct": {
 			          "Target": {
-			            "Entity": "channel_summary.avg_like_rate"
+			            "Entity": "channel_summary.positive_sentiment_pct"
 			          }
 			        }
 			      },
@@ -4579,16 +4852,16 @@ cultureInfo en-US
 			              "Role": "channel_summary"
 			            },
 			            "Object": {
-			              "Role": "channel_summary.avg_like_rate"
+			              "Role": "channel_summary.positive_sentiment_pct"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "channel_summaries_have_avg_like_rate"
+			          "ID": "channel_summaries_have_positive_sentiment_pcts"
 			        }
 			      ]
 			    },
-			    "channel_summary_has_avg_engagement_rate": {
+			    "channel_summary_has_total_rated_comment": {
 			      "Binding": {
 			        "ConceptualEntity": "channel_summary"
 			      },
@@ -4599,9 +4872,9 @@ cultureInfo en-US
 			            "Entity": "channel_summary"
 			          }
 			        },
-			        "channel_summary.avg_engagement_rate": {
+			        "channel_summary.total_rated_comment": {
 			          "Target": {
-			            "Entity": "channel_summary.avg_engagement_rate"
+			            "Entity": "channel_summary.total_rated_comment"
 			          }
 			        }
 			      },
@@ -4612,12 +4885,12 @@ cultureInfo en-US
 			              "Role": "channel_summary"
 			            },
 			            "Object": {
-			              "Role": "channel_summary.avg_engagement_rate"
+			              "Role": "channel_summary.total_rated_comment"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "channel_summaries_have_avg_engagement_rates"
+			          "ID": "channel_summaries_have_total_rated_comments"
 			        }
 			      ]
 			    },
@@ -5089,6 +5362,171 @@ cultureInfo en-US
 			          "State": "Generated",
 			          "Weight": 0.9,
 			          "ID": "top_contents_are_published_on_publish_date"
+			        }
+			      ]
+			    },
+			    "top_content_publish_date_has_date_hierarchy": {
+			      "Binding": {
+			        "ConceptualEntity": "top_content"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "top_content.publish_date": {
+			          "Target": {
+			            "Entity": "top_content.publish_date"
+			          }
+			        },
+			        "top_content.publish_date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "top_content.publish_date.date_hierarchy"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "top_content.publish_date"
+			            },
+			            "Object": {
+			              "Role": "top_content.publish_date.date_hierarchy"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "publish_date_have_publish_date_hierarchy"
+			        }
+			      ]
+			    },
+			    "top_content_publish_date_date_hierarchy_has_top_content_publish_date_year": {
+			      "Binding": {
+			        "ConceptualEntity": "top_content"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "top_content.publish_date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "top_content.publish_date.date_hierarchy"
+			          }
+			        },
+			        "top_content.publish_date.year": {
+			          "Target": {
+			            "Entity": "top_content.publish_date.year"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "top_content.publish_date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "top_content.publish_date.year"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "publish_date_hierarchy_have_publish_year"
+			        }
+			      ]
+			    },
+			    "top_content_publish_date_date_hierarchy_has_top_content_publish_date_quarter": {
+			      "Binding": {
+			        "ConceptualEntity": "top_content"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "top_content.publish_date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "top_content.publish_date.date_hierarchy"
+			          }
+			        },
+			        "top_content.publish_date.quarter": {
+			          "Target": {
+			            "Entity": "top_content.publish_date.quarter"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "top_content.publish_date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "top_content.publish_date.quarter"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "publish_date_hierarchy_have_publish_quarter"
+			        }
+			      ]
+			    },
+			    "top_content_publish_date_date_hierarchy_has_top_content_publish_date_month": {
+			      "Binding": {
+			        "ConceptualEntity": "top_content"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "top_content.publish_date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "top_content.publish_date.date_hierarchy"
+			          }
+			        },
+			        "top_content.publish_date.month": {
+			          "Target": {
+			            "Entity": "top_content.publish_date.month"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "top_content.publish_date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "top_content.publish_date.month"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "publish_date_hierarchy_have_publish_month"
+			        }
+			      ]
+			    },
+			    "top_content_publish_date_date_hierarchy_has_top_content_publish_date_day": {
+			      "Binding": {
+			        "ConceptualEntity": "top_content"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "top_content.publish_date.date_hierarchy": {
+			          "Target": {
+			            "Entity": "top_content.publish_date.date_hierarchy"
+			          }
+			        },
+			        "top_content.publish_date.day": {
+			          "Target": {
+			            "Entity": "top_content.publish_date.day"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "top_content.publish_date.date_hierarchy"
+			            },
+			            "Object": {
+			              "Role": "top_content.publish_date.day"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "publish_date_hierarchy_have_publish_day"
 			        }
 			      ]
 			    }

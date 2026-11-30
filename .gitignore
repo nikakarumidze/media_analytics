@@ -1,8 +1,22 @@
-@"
+# dbt
 target/
 dbt_packages/
 logs/
+.user.yml
+
+# DuckDB databases (rebuilt by `dbt build`)
 *.duckdb
-data/
-profiles.yml
-"@ | Out-File -FilePath .gitignore -Encoding UTF8
+*.duckdb.wal
+
+# Raw Kaggle files are not committed; the synthetic sample in data/sample/ is
+data/raw/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Power BI local/cache files (cache.abf holds a copy of the data)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf

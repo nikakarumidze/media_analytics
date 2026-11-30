@@ -1,54 +1,40 @@
-{{
-    config(
-        materialized='incremental',
-        unique_key='video_id'
-    )
-}}
-
 with source as (
-    select *
-    from read_csv(
-        'C:/Users/nikak/OneDrive/Desktop/analytics_pipeline/media_analytics/data/videos-stats.csv',
-        header = true,
-        ignore_errors = true,
-        columns = {
-            'row_num': 'BIGINT',
-            'Title': 'VARCHAR',
-            'Video ID': 'VARCHAR',
-            'Published At': 'VARCHAR',
-            'Keyword': 'VARCHAR',
-            'Likes': 'DOUBLE',
-            'Comments': 'DOUBLE',
-            'Views': 'DOUBLE'
-        }
-    )
+    select * from {{ source('youtube', 'videos_stats') }}
 ),
 
-cleaned as (
+typed as (
     select
-        "Video ID"                          as video_id,
-        "Title"                             as video_title,
-        "Keyword"                           as category_name,
-        "Published At"                      as publish_date,
-        cast("Views" as bigint)             as views,
-        cast("Likes" as bigint)             as likes,
-        cast("Comments" as bigint)          as comment_count,
-        {{ engagement_rate('"Likes"', '"Comments"', '"Views"') }} as engagement_rate_pct,
-        row_number() over (
-            partition by "Video ID"
-            order by "Views" desc
-        ) as rn
-
+        trim(video_id) as video_id,
+        title as video_title,
+        keyword as category_name,
+        try_cast(published_at as date) as publish_date,
+        try_cast(try_cast(views as double) as bigint) as views,
+        try_cast(try_cast(likes as double) as bigint) as likes,
+        try_cast(try_cast(comments as double) as bigint) as comment_count,
+        try_cast(source_row_num as bigint) as source_row_num
     from source
-    where "Views" > 0
+    where video_id is not null
 ),
 
 deduplicated as (
-    select * from cleaned where rn = 1
+    -- A video found by two search keywords appears twice with identical stats.
+    -- Keep one row per video. The tie-breakers make the choice of category
+    -- deterministic: without them, equal view counts pick an arbitrary row.
+    select *
+    from typed
+    where views > 0
+    qualify row_number() over (
+        partition by video_id
+        order by views desc, likes desc, category_name asc, source_row_num asc
+    ) = 1
 )
 
-select * from deduplicated
-
-{% if is_incremental() %}
-    where video_id not in (select video_id from {{ this }})
-{% endif %}
+select
+    video_id,
+    video_title,
+    category_name,
+    publish_date,
+    views,
+    likes,
+    comment_count
+from deduplicated

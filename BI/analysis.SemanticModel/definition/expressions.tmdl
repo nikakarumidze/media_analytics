@@ -1,0 +1,7 @@
+expression DuckDBPath = "C:/Users/nikak/OneDrive/Desktop/GitHub Projects/media_analytics/dev.duckdb" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d0338982-4ab1-451b-b10c-7ccb0d9f0926
+
+	annotation PBI_ResultType = Text
+
+	annotation PBI_NavigationStepName = Navigation
+

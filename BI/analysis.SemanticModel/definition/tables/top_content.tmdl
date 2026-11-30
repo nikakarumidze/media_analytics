@@ -86,15 +86,44 @@ table top_content
 
 		annotation SummarizationSetBy = User
 
+	column comment_count
+		dataType: int64
+		formatString: #,0
+		lineageTag: a30dbc42-5346-4fe6-95c3-e93bfefe8406
+		summarizeBy: sum
+		sourceColumn: comment_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column rated_comments
+		dataType: int64
+		formatString: #,0
+		lineageTag: 653038f9-e374-4658-b0f9-a7827b8cdda6
+		summarizeBy: sum
+		sourceColumn: rated_comments
+
+		annotation SummarizationSetBy = Automatic
+
+	column positive_comments
+		dataType: int64
+		formatString: #,0
+		lineageTag: 35a181e8-0013-436a-b66e-8baa40b71595
+		summarizeBy: sum
+		sourceColumn: positive_comments
+
+		annotation SummarizationSetBy = Automatic
+
 	partition top_content = m
 		mode: import
 		source =
 				let
-				    Source = Python.Execute("import duckdb#(lf)import pandas as pd#(lf)#(lf)con = duckdb.connect(""C:/Users/nikak/OneDrive/Desktop/analytics_pipeline/media_analytics/dev.duckdb"")#(lf)#(lf)df = con.execute(""select * from mart_top_content"").fetchdf()#(lf)#(lf)df"),
+				    // DuckDBPath is a model parameter: set it once in Transform data > Edit parameters
+				    Source = Python.Execute("import duckdb#(lf)con = duckdb.connect(r'" & DuckDBPath & "', read_only=True)#(lf)df = con.execute('select * from mart_top_content').fetchdf()#(lf)con.close()"),
 				    df1 = Source{[Name="df"]}[Value],
-				    #"Changed Type" = Table.TransformColumnTypes(df1,{{"video_id", type text}, {"video_title", type text}, {"category_name", type text}, {"publish_date", type date}, {"views", Int64.Type}, {"likes", Int64.Type}, {"engagement_rate_pct", type text}, {"positive_sentiment_pct", type text}, {"rank_in_category", Int64.Type}})
+				    #"Changed Type" = Table.TransformColumnTypes(df1,{{"video_id", type text}, {"video_title", type text}, {"category_name", type text}, {"publish_date", type date}, {"views", Int64.Type}, {"likes", Int64.Type}, {"comment_count", Int64.Type}, {"rated_comments", Int64.Type}, {"positive_comments", Int64.Type}, {"engagement_rate_pct", type number}, {"positive_sentiment_pct", type number}, {"rank_in_category", Int64.Type}}, "en-US"),
+				    #"Cleaned Text" = Table.TransformColumns(#"Changed Type", {{"video_id", each Text.Trim(Text.Clean(_)), type text}, {"video_title", each Text.Trim(Text.Clean(_)), type text}, {"category_name", each Text.Trim(Text.Clean(_)), type text}})
 				in
-				    #"Changed Type"
+				    #"Cleaned Text"
 
 	annotation PBI_ResultType = Table
 

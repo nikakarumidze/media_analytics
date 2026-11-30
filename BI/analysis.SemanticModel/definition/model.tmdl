@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["top_content","channel_summary"]
+annotation PBI_QueryOrder = ["DuckDBPath","top_content","channel_summary"]
 
 annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 

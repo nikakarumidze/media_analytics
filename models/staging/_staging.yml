@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: stg_videos
+    description: >
+      Cleaned video stats. Grain: one row per video. Typed from the raw text
+      columns; videos with no views removed; a video found by several keywords
+      is deduplicated with a deterministic tie-break.
+    columns:
+      - name: video_id
+        description: "Primary key. YouTube video ID."
+        data_tests:
+          - not_null
+          - unique
+      - name: video_title
+        description: "Video title."
+      - name: category_name
+        description: '{{ doc("category_name") }}'
+        data_tests:
+          - not_null
+      - name: publish_date
+        description: "Date the video was published."
+      - name: views
+        description: "View count at export time. Always > 0 (zero-view rows are removed)."
+        data_tests:
+          - not_null
+      - name: likes
+        description: "Like count at export time."
+      - name: comment_count
+        description: '{{ doc("comment_count") }}'
+
+  - name: stg_comments
+    description: >
+      Cleaned sample comments with a sentiment label. Grain: one row per
+      comment. Empty comments are removed.
+    columns:
+      - name: comment_id
+        description: >
+          Primary key. md5 of video_id, comment text and the comment's position
+          among identical comments on the same video. Stable across runs.
+        data_tests:
+          - not_null
+          - unique
+      - name: video_id
+        description: "Video the comment belongs to."
+        data_tests:
+          - not_null
+      - name: comment_text
+        description: "Comment text."
+      - name: comment_likes
+        description: "Likes on the comment."
+      - name: sentiment
+        description: "Sentiment label mapped from the source score: 2 = Positive, 1 = Neutral, 0 = Negative."
+        data_tests:
+          - not_null
+          # 'Unknown' means the source score was outside 0/1/2: fail loudly
+          # instead of silently dropping the comment from the sentiment rates.
+          - accepted_values:
+              arguments:
+                values: ['Positive', 'Neutral', 'Negative']
+
+unit_tests:
+  - name: test_stg_comments_sentiment_mapping_and_stable_keys
+    description: >
+      Source scores map 2/1/0 to Positive/Neutral/Negative; empty comments are
+      dropped; identical comments on one video get distinct, content-based keys.
+    model: stg_comments
+    given:
+      # External (file) sources can't be introspected for fixture types, so
+      # the fixture is given as SQL with every source column.
+      - input: source('youtube', 'comments')
+        format: sql
+        rows: |
+          select '0' as source_row_num, 'v1' as video_id, 'nice' as comment, '5.0' as likes, '2.0' as sentiment
+          union all select '1', 'v1', 'first!', '1.0', '1.0'
+          union all select '2', 'v1', 'first!', '0.0', '0.0'
+          union all select '3', 'v1', '  ', '0.0', '1.0'
+    expect:
+      rows:
+        - {comment_id: '61717cf5a9d7c8a647aad7b4cdb55d9b', comment_likes: 5, sentiment: 'Positive'}
+        - {comment_id: '6891f6944b0c64f17b19655d0a3f6d0d', comment_likes: 1, sentiment: 'Neutral'}
+        - {comment_id: '3e71c42fed5eafd604296a794483000b', comment_likes: 0, sentiment: 'Negative'}
+
+  - name: test_stg_videos_dedup_is_deterministic
+    description: >
+      A video listed under two keywords with identical stats keeps the
+      alphabetically first keyword, whatever order the rows arrive in.
+      Zero-view videos are removed; float-formatted counts are cast.
+    model: stg_videos
+    given:
+      - input: source('youtube', 'videos_stats')
+        format: sql
+        rows: |
+          select '0' as source_row_num, 'A' as title, 'v1' as video_id, '2022-01-05' as published_at,
+                 'tech' as keyword, '10.0' as likes, '2.0' as comments, '1000.0' as views
+          union all select '1', 'A', 'v1', '2022-01-05', 'music', '10.0', '2.0', '1000.0'
+          union all select '2', 'B', 'v2', '2022-01-06', 'tech', '0.0', '0.0', '0.0'
+    expect:
+      rows:
+        - {video_id: 'v1', category_name: 'music', views: 1000, likes: 10, comment_count: 2}

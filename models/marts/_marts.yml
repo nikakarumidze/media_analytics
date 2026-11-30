@@ -1,0 +1,143 @@
+version: 2
+
+# Marts are the interface to Power BI, so their contracts are enforced
+# (dbt_project.yml): a renamed column or changed type fails the build here
+# instead of breaking the dashboard refresh.
+
+models:
+  - name: mart_channel_summary
+    description: >
+      Per-category KPIs for client reporting. Grain: one row per category.
+      Rates are view-weighted (ratio of sums). The summed components are
+      included so the dashboard can total across categories correctly.
+    columns:
+      - name: category_name
+        description: "Primary key. {{ doc('category_name') }}"
+        data_type: varchar
+        constraints:
+          - type: not_null
+        data_tests:
+          - unique
+          - not_null
+      - name: total_videos
+        description: "Number of videos in the category."
+        data_type: bigint
+      - name: total_views
+        description: "Sum of views."
+        data_type: bigint
+        data_tests:
+          - not_null
+      - name: total_likes
+        description: "Sum of likes."
+        data_type: bigint
+      - name: total_comments
+        description: "Sum of YouTube comment counts (not the sample)."
+        data_type: bigint
+      - name: total_rated_comments
+        description: "Sum of rated sample comments. Denominator of positive_sentiment_pct."
+        data_type: bigint
+      - name: total_positive_comments
+        description: "Sum of positive sample comments. Numerator of positive_sentiment_pct."
+        data_type: bigint
+      - name: engagement_rate_pct
+        description: '{{ doc("engagement_rate_pct") }}'
+        data_type: double
+      - name: like_rate_pct
+        description: '{{ doc("like_rate_pct") }}'
+        data_type: double
+      - name: positive_sentiment_pct
+        description: '{{ doc("positive_sentiment_pct") }}'
+        data_type: double
+      - name: peak_video_views
+        description: "Views of the category's most viewed video."
+        data_type: bigint
+
+  - name: mart_top_content
+    description: "Top 10 videos per category by views. Grain: one row per video."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: ['category_name', 'rank_in_category']
+    columns:
+      - name: video_id
+        description: "Primary key. YouTube video ID."
+        data_type: varchar
+        constraints:
+          - type: not_null
+        data_tests:
+          - not_null
+          - unique
+      - name: video_title
+        description: "Video title."
+        data_type: varchar
+      - name: category_name
+        description: '{{ doc("category_name") }}'
+        data_type: varchar
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('mart_channel_summary')
+                field: category_name
+      - name: publish_date
+        description: "Date the video was published."
+        data_type: date
+      - name: views
+        description: "View count."
+        data_type: bigint
+      - name: likes
+        description: "Like count."
+        data_type: bigint
+      - name: comment_count
+        description: '{{ doc("comment_count") }}'
+        data_type: bigint
+      - name: rated_comments
+        description: '{{ doc("rated_comments") }}'
+        data_type: bigint
+      - name: positive_comments
+        description: '{{ doc("positive_comments") }}'
+        data_type: bigint
+      - name: engagement_rate_pct
+        description: '{{ doc("engagement_rate_pct") }}'
+        data_type: double
+      - name: positive_sentiment_pct
+        description: '{{ doc("positive_sentiment_pct") }}'
+        data_type: double
+      - name: rank_in_category
+        description: "1 = most viewed video in the category. Ties broken by video_id."
+        data_type: bigint
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+                max_value: 10
+
+unit_tests:
+  - name: test_mart_channel_summary_rates_are_weighted
+    description: >
+      Guards against averaging rates. Two videos in one category:
+      10 likes / 100 views (10%) and 9 likes / 900 views (1%).
+      The category rate is 19 / 1000 = 1.9%, not the 5.5% average.
+      Sentiment: 1/1 and 0/9 positive gives 1/10 = 10%, not 50%.
+    model: mart_channel_summary
+    given:
+      - input: ref('int_video_performance')
+        rows:
+          - {video_id: 'v1', category_name: 'tech', views: 100, likes: 10, comment_count: 0, rated_comments: 1, positive_comments: 1, engagement_rate_pct: 10.0, positive_sentiment_pct: 100.0}
+          - {video_id: 'v2', category_name: 'tech', views: 900, likes: 9, comment_count: 0, rated_comments: 9, positive_comments: 0, engagement_rate_pct: 1.0, positive_sentiment_pct: 0.0}
+    expect:
+      rows:
+        - {category_name: 'tech', total_videos: 2, total_views: 1000, engagement_rate_pct: 1.9, like_rate_pct: 1.9, positive_sentiment_pct: 10.0, peak_video_views: 900}
+
+  - name: test_mart_top_content_rank_ties_are_deterministic
+    description: "Equal view counts are ranked by video_id, so ranks don't change between runs."
+    model: mart_top_content
+    given:
+      - input: ref('int_video_performance')
+        rows:
+          - {video_id: 'b', category_name: 'tech', views: 100}
+          - {video_id: 'a', category_name: 'tech', views: 100}
+    expect:
+      rows:
+        - {video_id: 'a', rank_in_category: 1}
+        - {video_id: 'b', rank_in_category: 2}

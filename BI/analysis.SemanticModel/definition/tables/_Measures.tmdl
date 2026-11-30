@@ -17,11 +17,13 @@ table _Measures
 		formatString: #,0
 		lineageTag: e1f2a3b4-c5d6-7890-efab-234567890124
 
-	measure 'Avg Engagement Rate' = AVERAGE(channel_summary[avg_engagement_rate])
+	/// View-weighted: (likes + comments) / views over the categories in context. Never AVERAGE a rate column.
+	measure 'Engagement Rate %' = DIVIDE(SUM(channel_summary[total_likes]) + SUM(channel_summary[total_comments]), SUM(channel_summary[total_views])) * 100
 		formatString: 0.00"%"
 		lineageTag: f1a2b3c4-d5e6-7890-fabc-345678901235
 
-	measure 'Avg Positive Sentiment' = AVERAGE(channel_summary[avg_positive_sentiment])
+	/// Positive sample comments / rated sample comments over the categories in context.
+	measure 'Positive Sentiment %' = DIVIDE(SUM(channel_summary[total_positive_comments]), SUM(channel_summary[total_rated_comments])) * 100
 		formatString: 0.00"%"
 		lineageTag: a2b3c4d5-e6f7-8901-abcd-456789012346
 
@@ -37,15 +39,15 @@ table _Measures
 		formatString: #,0
 		lineageTag: d2e3f4a5-b6c7-8901-defa-789012345679
 
-	measure 'Avg Engagement Rate (Top Content)' = AVERAGE(top_content[engagement_rate_pct])
+	measure 'Engagement Rate % (Top Content)' = DIVIDE(SUM(top_content[likes]) + SUM(top_content[comment_count]), SUM(top_content[views])) * 100
 		formatString: 0.00"%"
 		lineageTag: e2f3a4b5-c6d7-8901-efab-890123456780
 
-	measure 'Avg Positive Sentiment (Top Content)' = AVERAGE(top_content[positive_sentiment_pct])
+	measure 'Positive Sentiment % (Top Content)' = DIVIDE(SUM(top_content[positive_comments]), SUM(top_content[rated_comments])) * 100
 		formatString: 0.00"%"
 		lineageTag: f2a3b4c5-d6e7-8901-fabc-901234567891
 
-	measure 'Like Rate %' = DIVIDE(SUM(channel_summary[total_likes]), SUM(channel_summary[total_views]), 0) * 100
+	measure 'Like Rate %' = DIVIDE(SUM(channel_summary[total_likes]), SUM(channel_summary[total_views])) * 100
 		formatString: 0.00"%"
 		lineageTag: a3b4c5d6-e7f8-9012-abcd-012345678902
 
@@ -57,12 +59,17 @@ table _Measures
 			VAR _totalVideos   = [Total Videos]
 			VAR _peakViews     = [Peak Video Views]
 			VAR _likeRate      = [Like Rate %]
-			VAR _avgEng        = [Avg Engagement Rate]
+			VAR _avgEng        = [Engagement Rate %]
+			VAR _peakTitle     = MAXX(TOPN(1, top_content, top_content[views], DESC, top_content[video_id], ASC), top_content[video_title])
 			
-			VAR _vFmt  = FORMAT(DIVIDE(_totalViews,    1E9), "0.0") & "B"
-			VAR _lFmt  = FORMAT(DIVIDE(_totalLikes,    1E6), "0.0") & "M"
-			VAR _cFmt  = FORMAT(DIVIDE(_totalComments, 1E6), "0.0") & "M"
-			VAR _pvFmt = FORMAT(DIVIDE(_peakViews,     1E9), "0.00") & "B"
+			VAR _vFmt  = IF(_totalViews >= 1E9, FORMAT(_totalViews / 1E9, "0.00") & "B", IF(_totalViews >= 1E6, FORMAT(_totalViews / 1E6, "0.0") & "M", IF(_totalViews >= 1E3, FORMAT(_totalViews / 1E3, "0.0") & "K", FORMAT(_totalViews, "0"))))
+			VAR _lFmt  = IF(_totalLikes >= 1E9, FORMAT(_totalLikes / 1E9, "0.00") & "B", IF(_totalLikes >= 1E6, FORMAT(_totalLikes / 1E6, "0.0") & "M", IF(_totalLikes >= 1E3, FORMAT(_totalLikes / 1E3, "0.0") & "K", FORMAT(_totalLikes, "0"))))
+			VAR _cFmt  = IF(_totalComments >= 1E9, FORMAT(_totalComments / 1E9, "0.00") & "B", IF(_totalComments >= 1E6, FORMAT(_totalComments / 1E6, "0.0") & "M", IF(_totalComments >= 1E3, FORMAT(_totalComments / 1E3, "0.0") & "K", FORMAT(_totalComments, "0"))))
+			VAR _pvFmt = IF(_peakViews >= 1E9, FORMAT(_peakViews / 1E9, "0.00") & "B", IF(_peakViews >= 1E6, FORMAT(_peakViews / 1E6, "0.0") & "M", IF(_peakViews >= 1E3, FORMAT(_peakViews / 1E3, "0.0") & "K", FORMAT(_peakViews, "0"))))
+			// KPI bars: share of the unfiltered total, so they shrink when a slicer is applied
+			VAR _allViews    = CALCULATE([Total Views], ALL(channel_summary))
+			VAR _allLikes    = CALCULATE([Total Likes], ALL(channel_summary))
+			VAR _allComments = CALCULATE([Total Comments], ALL(channel_summary))
 			VAR _lrFmt = FORMAT(_likeRate, "0.00") & "%"
 			VAR _engFmt = FORMAT(_avgEng, "0.00") & "%"
 			VAR _nCats = COUNTROWS(VALUES(channel_summary[category_name]))
@@ -75,23 +82,23 @@ table _Measures
 			            [_v], DESC
 			        ),
 			        "_pct", ROUND(DIVIDE([_v], MAXX(SUMMARIZE(channel_summary, channel_summary[category_name], "_mv", SUM(channel_summary[total_views])), [_mv])) * 100, 0),
-			        "_fmt", IF([_v] >= 1E9, FORMAT(DIVIDE([_v],1E9),"0.00") & "B", FORMAT(DIVIDE([_v],1E6),"0") & "M")
+			        "_fmt", IF([_v] >= 1E9, FORMAT([_v] / 1E9, "0.00") & "B", IF([_v] >= 1E6, FORMAT([_v] / 1E6, "0.0") & "M", IF([_v] >= 1E3, FORMAT([_v] / 1E3, "0.0") & "K", FORMAT([_v], "0"))))
 			    )
 			
 			VAR _engTbl =
 			    ADDCOLUMNS(
 			        TOPN(10,
-			            SUMMARIZE(channel_summary, channel_summary[category_name], "_e", AVERAGE(channel_summary[avg_engagement_rate])),
+			            SUMMARIZE(channel_summary, channel_summary[category_name], "_e", [Engagement Rate %]),
 			            [_e], DESC
 			        ),
-			        "_pct", ROUND(DIVIDE([_e], MAXX(SUMMARIZE(channel_summary, channel_summary[category_name], "_me", AVERAGE(channel_summary[avg_engagement_rate])), [_me])) * 100, 0),
+			        "_pct", ROUND(DIVIDE([_e], MAXX(SUMMARIZE(channel_summary, channel_summary[category_name], "_me", [Engagement Rate %]), [_me])) * 100, 0),
 			        "_col", IF([_e] >= 7, "#FF0000", IF([_e] >= 5, "#FF8800", "#FFAA00"))
 			    )
 			
 			VAR _sentTbl =
 			    ADDCOLUMNS(
 			        TOPN(10,
-			            SUMMARIZE(channel_summary, channel_summary[category_name], "_s", AVERAGE(channel_summary[avg_positive_sentiment])),
+			            SUMMARIZE(channel_summary, channel_summary[category_name], "_s", [Positive Sentiment %]),
 			            [_s], DESC
 			        ),
 			        "_col", IF([_s] >= 35, "#1D9E75", IF([_s] >= 25, "#4CAF8A", "#80C4A8"))
@@ -103,11 +110,11 @@ table _Measures
 			        TOPN(5,
 			            SUMMARIZE(top_content, top_content[video_title], top_content[category_name],
 			                "_v", SUM(top_content[views]),
-			                "_e", AVERAGE(top_content[engagement_rate_pct])
+			                "_e", [Engagement Rate % (Top Content)]
 			            ),
 			            [_v], DESC
 			        ),
-			        "_vf", IF([_v] >= 1E9, FORMAT(DIVIDE([_v],1E9),"0.00") & "B", FORMAT(DIVIDE([_v],1E6),"0") & "M"),
+			        "_vf", IF([_v] >= 1E9, FORMAT([_v] / 1E9, "0.00") & "B", IF([_v] >= 1E6, FORMAT([_v] / 1E6, "0.0") & "M", IF([_v] >= 1E3, FORMAT([_v] / 1E3, "0.0") & "K", FORMAT([_v], "0")))),
 			        "_ef", FORMAT([_e],"0.00") & "%"
 			    )
 			
@@ -116,11 +123,11 @@ table _Measures
 			VAR _header = "<div class='header'><div class='yt-icon'></div><div><div class='header-title'>YouTube Channel Analytics</div><div class='header-sub'>" & _nCats & " categories &middot; " & FORMAT(_nVids,"#,0") & " videos &middot; all-time performance data</div></div></div>"
 			
 			VAR _kpis = "<div class='kpi-grid'>"
-			    & "<div class='kpi'><div class='kpi-label'>Total Views</div><div class='kpi-value'>" & _vFmt & "</div><div class='kpi-sub'>all categories</div><div class='kpi-bar'><div class='kpi-fill' style='width:100%'></div></div></div>"
-			    & "<div class='kpi'><div class='kpi-label'>Total Likes</div><div class='kpi-value'>" & _lFmt & "</div><div class='kpi-sub'>" & _lrFmt & " like rate</div><div class='kpi-bar'><div class='kpi-fill' style='width:72%'></div></div></div>"
-			    & "<div class='kpi'><div class='kpi-label'>Comments</div><div class='kpi-value'>" & _cFmt & "</div><div class='kpi-sub'>" & _nCats & " categories</div><div class='kpi-bar'><div class='kpi-fill' style='width:48%'></div></div></div>"
-			    & "<div class='kpi'><div class='kpi-label'>Peak Video</div><div class='kpi-value'>" & _pvFmt & "</div><div class='kpi-sub'>Dame Tu Cosita</div><div class='kpi-bar'><div class='kpi-fill' style='width:88%'></div></div></div>"
-			    & "<div class='kpi'><div class='kpi-label'>Avg Engagement</div><div class='kpi-value'>" & _engFmt & "</div><div class='kpi-sub'>across all categories</div><div class='kpi-bar'><div class='kpi-fill' style='width:" & ROUND(_avgEng / 10 * 100, 0) & "%'></div></div></div>"
+			    & "<div class='kpi'><div class='kpi-label'>Total Views</div><div class='kpi-value'>" & _vFmt & "</div><div class='kpi-sub'>all categories</div><div class='kpi-bar'><div class='kpi-fill' style='width:" & FORMAT(MAX(MIN(DIVIDE(_totalViews, _allViews), 1), 0) * 100, "0") & "%'></div></div></div>"
+			    & "<div class='kpi'><div class='kpi-label'>Total Likes</div><div class='kpi-value'>" & _lFmt & "</div><div class='kpi-sub'>" & _lrFmt & " like rate</div><div class='kpi-bar'><div class='kpi-fill' style='width:" & FORMAT(MAX(MIN(DIVIDE(_totalLikes, _allLikes), 1), 0) * 100, "0") & "%'></div></div></div>"
+			    & "<div class='kpi'><div class='kpi-label'>Comments</div><div class='kpi-value'>" & _cFmt & "</div><div class='kpi-sub'>" & _nCats & " categories</div><div class='kpi-bar'><div class='kpi-fill' style='width:" & FORMAT(MAX(MIN(DIVIDE(_totalComments, _allComments), 1), 0) * 100, "0") & "%'></div></div></div>"
+			    & "<div class='kpi'><div class='kpi-label'>Peak Video</div><div class='kpi-value'>" & _pvFmt & "</div><div class='kpi-sub'>" & _peakTitle & "</div><div class='kpi-bar'><div class='kpi-fill' style='width:" & FORMAT(MAX(MIN(DIVIDE(_peakViews, _totalViews), 1), 0) * 100, "0") & "%'></div></div></div>"
+			    & "<div class='kpi'><div class='kpi-label'>Engagement Rate</div><div class='kpi-value'>" & _engFmt & "</div><div class='kpi-sub'>across all categories</div><div class='kpi-bar'><div class='kpi-fill' style='width:" & FORMAT(MAX(MIN(DIVIDE(_avgEng, 10), 1), 0) * 100, "0") & "%'></div></div></div>"
 			    & "</div>"
 			
 			VAR _catRows = CONCATENATEX(
@@ -142,7 +149,7 @@ table _Measures
 			    "<div class='bar-row'><div class='row-label'>" & channel_summary[category_name] & "</div><div class='row-track'><div class='row-fill' style='width:" & ROUND(DIVIDE([_s], _maxSent) * 100, 0) & "%;background:" & [_col] & "'></div></div><div class='row-val' style='color:" & [_col] & "'>" & FORMAT([_s],"0.0") & "%</div></div>",
 			    "", [_s], DESC
 			)
-			VAR _sentSection = "<div class='section'><div class='stitle'>Happiest audiences — avg positive sentiment</div>" & _sentRows & "<div class='sent-note'>% of comments classified as positive sentiment per category.</div></div>"
+			VAR _sentSection = "<div class='section'><div class='stitle'>Happiest audiences — positive sentiment</div>" & _sentRows & "<div class='sent-note'>% of comments classified as positive sentiment per category.</div></div>"
 			
 			VAR _vidRows = CONCATENATEX(
 			    _vidTbl,

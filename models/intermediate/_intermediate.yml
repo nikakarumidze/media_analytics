@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: int_video_performance
+    description: >
+      Video stats joined with sentiment counts from the sample comments.
+      Grain: one row per video. Carries the rate components (counts) next to
+      the per-video rates so downstream models can re-aggregate correctly.
+    columns:
+      - name: video_id
+        description: "Primary key. YouTube video ID."
+        data_tests:
+          - not_null
+          - unique
+      - name: video_title
+        description: "Video title."
+      - name: category_name
+        description: '{{ doc("category_name") }}'
+      - name: publish_date
+        description: "Date the video was published."
+      - name: views
+        description: "View count at export time."
+      - name: likes
+        description: "Like count at export time."
+      - name: comment_count
+        description: '{{ doc("comment_count") }}'
+      - name: rated_comments
+        description: '{{ doc("rated_comments") }}'
+        data_tests:
+          - not_null
+      - name: positive_comments
+        description: '{{ doc("positive_comments") }}'
+      - name: neutral_comments
+        description: "Number of sample comments scored Neutral (source score 1)."
+      - name: negative_comments
+        description: "Number of sample comments scored Negative (source score 0)."
+      - name: engagement_rate_pct
+        description: '{{ doc("engagement_rate_pct") }}'
+      - name: like_rate_pct
+        description: '{{ doc("like_rate_pct") }}'
+      - name: positive_sentiment_pct
+        description: '{{ doc("positive_sentiment_pct") }}'
+
+unit_tests:
+  - name: test_int_video_performance_rates
+    description: >
+      Rates use the shared macros; only validly scored comments count toward
+      the sentiment denominator; videos with no comments get 0 counts and a
+      NULL sentiment rate (not 0%).
+    model: int_video_performance
+    given:
+      - input: ref('stg_videos')
+        rows:
+          - {video_id: 'v1', category_name: 'tech', views: 1000, likes: 40, comment_count: 10}
+          - {video_id: 'v2', category_name: 'tech', views: 500, likes: 5, comment_count: 0}
+      - input: ref('stg_comments')
+        rows:
+          - {comment_id: 'c1', video_id: 'v1', sentiment: 'Positive'}
+          - {comment_id: 'c2', video_id: 'v1', sentiment: 'Positive'}
+          - {comment_id: 'c3', video_id: 'v1', sentiment: 'Positive'}
+          - {comment_id: 'c4', video_id: 'v1', sentiment: 'Negative'}
+          - {comment_id: 'c5', video_id: 'v1', sentiment: 'Unknown'}
+    expect:
+      rows:
+        - {video_id: 'v1', rated_comments: 4, positive_comments: 3, engagement_rate_pct: 5.0, like_rate_pct: 4.0, positive_sentiment_pct: 75.0}
+        - {video_id: 'v2', rated_comments: 0, positive_comments: 0, engagement_rate_pct: 1.0, like_rate_pct: 1.0, positive_sentiment_pct: null}

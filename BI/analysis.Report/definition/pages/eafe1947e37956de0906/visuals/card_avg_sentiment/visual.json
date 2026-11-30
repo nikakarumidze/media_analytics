@@ -23,10 +23,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg Positive Sentiment"
+                  "Property": "Positive Sentiment %"
                 }
               },
-              "queryRef": "_Measures.Avg Positive Sentiment",
+              "queryRef": "_Measures.Positive Sentiment %",
               "nativeQueryRef": "AVG POSITIVE SENTIMENT"
             }
           ]

@@ -43,11 +43,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg Engagement Rate"
+                  "Property": "Engagement Rate %"
                 }
               },
-              "queryRef": "_Measures.Avg Engagement Rate",
-              "nativeQueryRef": "Avg Engagement Rate"
+              "queryRef": "_Measures.Engagement Rate %",
+              "nativeQueryRef": "Engagement Rate %"
             }
           ]
         }
@@ -62,7 +62,7 @@
                     "Entity": "_Measures"
                   }
                 },
-                "Property": "Avg Engagement Rate"
+                "Property": "Engagement Rate %"
               }
             },
             "direction": "Descending"

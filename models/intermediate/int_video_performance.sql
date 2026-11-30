@@ -1,16 +1,14 @@
-{{ config(materialized='table') }}
-
 with videos as (
     select * from {{ ref('stg_videos') }}
 ),
 
-comments as (
+comment_sentiment as (
     select
         video_id,
-        count(*)                                        as total_comments,
-        sum(case when sentiment = 'Positive' then 1 else 0 end) as positive_comments,
-        sum(case when sentiment = 'Negative' then 1 else 0 end) as negative_comments,
-        sum(case when sentiment = 'Neutral'  then 1 else 0 end) as neutral_comments
+        cast(count_if(sentiment in ('Positive', 'Neutral', 'Negative')) as bigint) as rated_comments,
+        cast(count_if(sentiment = 'Positive') as bigint) as positive_comments,
+        cast(count_if(sentiment = 'Neutral') as bigint) as neutral_comments,
+        cast(count_if(sentiment = 'Negative') as bigint) as negative_comments
     from {{ ref('stg_comments') }}
     group by video_id
 ),
@@ -25,23 +23,19 @@ joined as (
         v.likes,
         v.comment_count,
 
-        -- engagement rate
-        round((v.likes + v.comment_count) * 100.0 / nullif(v.views, 0), 2)     as engagement_rate_pct,
+        -- sentiment counts: the components the rates below are built from,
+        -- kept so marts and BI can re-aggregate without averaging rates
+        coalesce(c.rated_comments, 0) as rated_comments,
+        coalesce(c.positive_comments, 0) as positive_comments,
+        coalesce(c.neutral_comments, 0) as neutral_comments,
+        coalesce(c.negative_comments, 0) as negative_comments,
 
-        -- like rate
-        round(v.likes * 100.0 / nullif(v.views, 0), 2)                         as like_rate_pct,
+        {{ engagement_rate('v.likes', 'v.comment_count', 'v.views') }} as engagement_rate_pct,
+        {{ safe_pct('v.likes', 'v.views') }} as like_rate_pct,
+        {{ safe_pct('c.positive_comments', 'c.rated_comments') }} as positive_sentiment_pct
 
-        -- sentiment
-        coalesce(c.positive_comments, 0)    as positive_comments,
-        coalesce(c.negative_comments, 0)    as negative_comments,
-        coalesce(c.neutral_comments, 0)     as neutral_comments,
-
-        round(
-            coalesce(c.positive_comments, 0) * 100.0 / nullif(c.total_comments, 0),
-        2)                                  as positive_sentiment_pct
-
-    from videos v
-    left join comments c on v.video_id = c.video_id
+    from videos as v
+    left join comment_sentiment as c on v.video_id = c.video_id
 )
 
 select * from joined

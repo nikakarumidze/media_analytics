@@ -23,10 +23,10 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Avg Engagement Rate (Top Content)"
+                  "Property": "Engagement Rate % (Top Content)"
                 }
               },
-              "queryRef": "_Measures.Avg Engagement Rate (Top Content)",
+              "queryRef": "_Measures.Engagement Rate % (Top Content)",
               "nativeQueryRef": "Avg Engagement %"
             }
           ]

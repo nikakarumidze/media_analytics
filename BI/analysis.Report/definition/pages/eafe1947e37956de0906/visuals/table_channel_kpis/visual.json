@@ -77,33 +77,33 @@
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "channel_summary"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "avg_engagement_rate"
+                  "Property": "Engagement Rate %"
                 }
               },
-              "queryRef": "channel_summary.avg_engagement_rate",
-              "nativeQueryRef": "Avg. Engagement Rate",
-              "displayName": "Avg. Engagement Rate"
+              "queryRef": "_Measures.Engagement Rate %",
+              "nativeQueryRef": "Engagement Rate %",
+              "displayName": "Engagement Rate %"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "channel_summary"
+                      "Entity": "_Measures"
                     }
                   },
-                  "Property": "avg_positive_sentiment"
+                  "Property": "Positive Sentiment %"
                 }
               },
-              "queryRef": "channel_summary.avg_positive_sentiment",
-              "nativeQueryRef": "Avg. Positive Sentiment",
-              "displayName": "Avg. Positive Sentiment"
+              "queryRef": "_Measures.Positive Sentiment %",
+              "nativeQueryRef": "Positive Sentiment %",
+              "displayName": "Positive Sentiment %"
             },
             {
               "field": {
