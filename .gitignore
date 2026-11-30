@@ -20,3 +20,6 @@ __pycache__/
 # Power BI local/cache files (cache.abf holds a copy of the data)
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+
+# Personal editor settings
+.vscode/
