@@ -8,14 +8,14 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["DuckDBPath","top_content","channel_summary"]
+annotation PBI_QueryOrder = ["DuckDBPath","top_content","category_summary"]
 
 annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
 ref table top_content
 ref table DateTableTemplate_2315340a-979d-402f-b018-cd70eeeaa89b
 ref table LocalDateTable_915b48c3-3663-4fea-ade2-f0d0fc9edf9c
-ref table channel_summary
+ref table category_summary
 ref table _Measures
 
 ref cultureInfo en-US

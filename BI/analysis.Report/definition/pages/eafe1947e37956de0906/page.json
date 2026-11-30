@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "eafe1947e37956de0906",
-  "displayName": "Channel Summary",
+  "displayName": "Category Summary",
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280

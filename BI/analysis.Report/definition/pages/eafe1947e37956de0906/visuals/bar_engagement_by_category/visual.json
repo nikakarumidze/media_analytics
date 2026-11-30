@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "channel_summary"
+                      "Entity": "category_summary"
                     }
                   },
                   "Property": "category_name"
                 }
               },
-              "queryRef": "channel_summary.category_name",
+              "queryRef": "category_summary.category_name",
               "nativeQueryRef": "Category Name",
               "active": true,
               "displayName": "Category Name"

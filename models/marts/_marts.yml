@@ -5,7 +5,7 @@ version: 2
 # instead of breaking the dashboard refresh.
 
 models:
-  - name: mart_channel_summary
+  - name: mart_category_summary
     description: >
       Per-category KPIs for client reporting. Grain: one row per category.
       Rates are view-weighted (ratio of sums). The summed components are
@@ -76,7 +76,7 @@ models:
         data_tests:
           - relationships:
               arguments:
-                to: ref('mart_channel_summary')
+                to: ref('mart_category_summary')
                 field: category_name
       - name: publish_date
         description: "Date the video was published."
@@ -113,13 +113,13 @@ models:
                 max_value: 10
 
 unit_tests:
-  - name: test_mart_channel_summary_rates_are_weighted
+  - name: test_mart_category_summary_rates_are_weighted
     description: >
       Guards against averaging rates. Two videos in one category:
       10 likes / 100 views (10%) and 9 likes / 900 views (1%).
       The category rate is 19 / 1000 = 1.9%, not the 5.5% average.
       Sentiment: 1/1 and 0/9 positive gives 1/10 = 10%, not 50%.
-    model: mart_channel_summary
+    model: mart_category_summary
     given:
       - input: ref('int_video_performance')
         rows:

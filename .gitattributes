@@ -1,0 +1,4 @@
+# GitHub language stats: linguist ignores SQL by default, so count the dbt models.
+*.sql linguist-detectable
+# The sample-data generator is a helper script, not the project language.
+scripts/** linguist-documentation

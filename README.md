@@ -45,7 +45,7 @@ MEDIA_ANALYTICS_DATA_DIR=data/raw dbt build
 
 ```
 source youtube.videos_stats ──► stg_videos ───┐
-                                              ├──► int_video_performance ──► mart_channel_summary ──┐
+                                              ├──► int_video_performance ──► mart_category_summary ──┐
 source youtube.comments ──────► stg_comments ─┘                         └──► mart_top_content ──────┴──► exposure: YouTube Performance Dashboard
 ```
 
@@ -57,10 +57,10 @@ source youtube.comments ──────► stg_comments ─┘               
 
 | Layer | Materialization | Models | What happens |
 | --- | --- | --- | --- |
-| Sources | external CSV (`read_csv`) | `youtube.videos_stats`, `youtube.comments` | Read in place as text, with freshness checks |
+| Sources | external CSV (`read_csv`) | `youtube.videos_stats`, `youtube.comments` | Read in place as text; freshness configured as a demonstration (see below) |
 | Staging | view | `stg_videos`, `stg_comments` | Typing, renaming, filtering, deterministic dedup and keys |
 | Intermediate | table | `int_video_performance` | One row per video: rates plus the counts they're built from |
-| Marts | table, **contract enforced** | `mart_channel_summary`, `mart_top_content` | The interface to Power BI |
+| Marts | table, **contract enforced** | `mart_category_summary`, `mart_top_content` | The interface to Power BI |
 
 ### Why staging is not incremental
 
@@ -102,9 +102,9 @@ The dataset scores comments **0 = negative, 1 = neutral, 2 = positive**. Anythin
 | **Unit tests** | Sentiment mapping and stable comment keys; deterministic video dedup; per-video rates; **weighted (not averaged) category rates**; deterministic ranking |
 | **Data tests** | Keys unique / not null, accepted values, relationships, rank range, `unique_combination_of_columns` |
 | **Reconciliation** | `tests/assert_marts_reconcile_to_videos.sql`: every view, like and rated comment is counted exactly once in the mart |
-| **Source freshness** | Warn after 7 days, error after 30, based on the files' last-modified time (the files carry no load timestamp) |
+| **Source freshness** | Warn after 7 days, error after 30. **Demonstration pattern, not a real check.** The files have no load timestamp, so freshness uses each file's last-modified time. In CI that is the checkout time, so the check always passes; locally it only shows when the file was last copied. It shows how freshness is configured (thresholds plus `loaded_at_query`). With a real ingestion tool, point `loaded_at_field` at the tool's load timestamp (e.g. `_loaded_at`) instead. |
 | **Exposure** | `models/exposures.yml` declares the Power BI dashboard and the marts it depends on |
-| **CI** | `.github/workflows/ci.yml` runs lint → `dbt build` → freshness on every push and PR |
+| **CI** | `.github/workflows/ci.yml` runs lint → `dbt build` on every push and PR, plus the freshness command to check the configuration runs |
 
 ---
 
@@ -122,7 +122,7 @@ The DuckDB path is a model parameter, **`DuckDBPath`**. Set it once in Power BI 
 
 - **Dashboard**: KPIs, top 10 categories by views, top engagement rates, happiest audiences by sentiment, top 5 videos
 - **Top Content**: KPI cards, views and likes share by category, views trend, top 10 videos, engagement vs views
-- **Channel Summary**: category breakdown table, KPI cards and bar charts
+- **Category Summary**: category breakdown table, KPI cards and bar charts
 
 ### DAX measures
 
@@ -130,7 +130,7 @@ Rates divide sums, so totals and any slicer selection stay correct:
 
 | Measure | Definition |
 | --- | --- |
-| Total Views | `SUM(channel_summary[total_views])` |
+| Total Views | `SUM(category_summary[total_views])` |
 | Engagement Rate % | `DIVIDE(SUM(total_likes) + SUM(total_comments), SUM(total_views)) * 100` |
 | Like Rate % | `DIVIDE(SUM(total_likes), SUM(total_views)) * 100` |
 | Positive Sentiment % | `DIVIDE(SUM(total_positive_comments), SUM(total_rated_comments)) * 100` |
@@ -149,7 +149,7 @@ dbt build        # rebuild marts
 
 ```
 media_analytics/
-├── .github/workflows/ci.yml       # lint + build + freshness
+├── .github/workflows/ci.yml       # lint + build (+ freshness config check)
 ├── data/sample/                   # synthetic sample (committed); put Kaggle files in data/raw/
 ├── scripts/generate_sample_data.py
 ├── macros/
@@ -160,7 +160,7 @@ media_analytics/
 │   ├── exposures.yml
 │   ├── staging/        _sources.yml, _staging.yml, stg_videos.sql, stg_comments.sql
 │   ├── intermediate/   _intermediate.yml, int_video_performance.sql
-│   └── marts/          _marts.yml, mart_channel_summary.sql, mart_top_content.sql
+│   └── marts/          _marts.yml, mart_category_summary.sql, mart_top_content.sql
 ├── tests/assert_marts_reconcile_to_videos.sql
 ├── BI/                            # Power BI project (PBIP)
 ├── .sqlfluff

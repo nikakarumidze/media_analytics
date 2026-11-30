@@ -5,5 +5,5 @@ relationship ce8717de-a919-4fc1-abec-388f7fa3cd49
 
 relationship AutoDetected_219bf5e6-b9bf-4355-89bd-f36e088cdcea
 	fromColumn: top_content.category_name
-	toColumn: channel_summary.category_name
+	toColumn: category_summary.category_name
 

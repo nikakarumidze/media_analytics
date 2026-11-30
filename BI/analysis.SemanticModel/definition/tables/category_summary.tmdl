@@ -1,4 +1,4 @@
-table channel_summary
+table category_summary
 	lineageTag: 642a57c7-7503-4bac-afa1-b6cb1f6bf7ed
 
 	column category_name
@@ -99,12 +99,12 @@ table channel_summary
 
 		annotation SummarizationSetBy = Automatic
 
-	partition channel_summary = m
+	partition category_summary = m
 		mode: import
 		source =
 				let
 				    // DuckDBPath is a model parameter: set it once in Transform data > Edit parameters
-				    Source = Python.Execute("import duckdb#(lf)con = duckdb.connect(r'" & DuckDBPath & "', read_only=True)#(lf)df = con.execute('select * from mart_channel_summary').fetchdf()#(lf)con.close()"),
+				    Source = Python.Execute("import duckdb#(lf)con = duckdb.connect(r'" & DuckDBPath & "', read_only=True)#(lf)df = con.execute('select * from mart_category_summary').fetchdf()#(lf)con.close()"),
 				    df1 = Source{[Name="df"]}[Value],
 				    #"Changed Type" = Table.TransformColumnTypes(df1,{{"category_name", type text}, {"total_videos", Int64.Type}, {"total_views", Int64.Type}, {"total_likes", Int64.Type}, {"total_comments", Int64.Type}, {"total_rated_comments", Int64.Type}, {"total_positive_comments", Int64.Type}, {"engagement_rate_pct", type number}, {"like_rate_pct", type number}, {"positive_sentiment_pct", type number}, {"peak_video_views", Int64.Type}}, "en-US"),
 				    #"Cleaned Text" = Table.TransformColumns(#"Changed Type", {{"category_name", each Text.Trim(Text.Clean(_)), type text}})

@@ -1,33 +1,33 @@
 table _Measures
 	lineageTag: a1b2c3d4-e5f6-7890-abcd-ef1234567890
 
-	measure 'Total Views' = SUM(channel_summary[total_views])
+	measure 'Total Views' = SUM(category_summary[total_views])
 		formatString: #,0
 		lineageTag: b1c2d3e4-f5a6-7890-bcde-f01234567891
 
-	measure 'Total Likes' = SUM(channel_summary[total_likes])
+	measure 'Total Likes' = SUM(category_summary[total_likes])
 		formatString: #,0
 		lineageTag: c1d2e3f4-a5b6-7890-cdef-012345678902
 
-	measure 'Total Comments' = SUM(channel_summary[total_comments])
+	measure 'Total Comments' = SUM(category_summary[total_comments])
 		formatString: #,0
 		lineageTag: d1e2f3a4-b5c6-7890-defa-123456789013
 
-	measure 'Total Videos' = SUM(channel_summary[total_videos])
+	measure 'Total Videos' = SUM(category_summary[total_videos])
 		formatString: #,0
 		lineageTag: e1f2a3b4-c5d6-7890-efab-234567890124
 
 	/// View-weighted: (likes + comments) / views over the categories in context. Never AVERAGE a rate column.
-	measure 'Engagement Rate %' = DIVIDE(SUM(channel_summary[total_likes]) + SUM(channel_summary[total_comments]), SUM(channel_summary[total_views])) * 100
+	measure 'Engagement Rate %' = DIVIDE(SUM(category_summary[total_likes]) + SUM(category_summary[total_comments]), SUM(category_summary[total_views])) * 100
 		formatString: 0.00"%"
 		lineageTag: f1a2b3c4-d5e6-7890-fabc-345678901235
 
 	/// Positive sample comments / rated sample comments over the categories in context.
-	measure 'Positive Sentiment %' = DIVIDE(SUM(channel_summary[total_positive_comments]), SUM(channel_summary[total_rated_comments])) * 100
+	measure 'Positive Sentiment %' = DIVIDE(SUM(category_summary[total_positive_comments]), SUM(category_summary[total_rated_comments])) * 100
 		formatString: 0.00"%"
 		lineageTag: a2b3c4d5-e6f7-8901-abcd-456789012346
 
-	measure 'Peak Video Views' = MAX(channel_summary[peak_video_views])
+	measure 'Peak Video Views' = MAX(category_summary[peak_video_views])
 		formatString: #,0
 		lineageTag: b2c3d4e5-f6a7-8901-bcde-567890123457
 
@@ -47,7 +47,7 @@ table _Measures
 		formatString: 0.00"%"
 		lineageTag: f2a3b4c5-d6e7-8901-fabc-901234567891
 
-	measure 'Like Rate %' = DIVIDE(SUM(channel_summary[total_likes]), SUM(channel_summary[total_views])) * 100
+	measure 'Like Rate %' = DIVIDE(SUM(category_summary[total_likes]), SUM(category_summary[total_views])) * 100
 		formatString: 0.00"%"
 		lineageTag: a3b4c5d6-e7f8-9012-abcd-012345678902
 
@@ -67,38 +67,38 @@ table _Measures
 			VAR _cFmt  = IF(_totalComments >= 1E9, FORMAT(_totalComments / 1E9, "0.00") & "B", IF(_totalComments >= 1E6, FORMAT(_totalComments / 1E6, "0.0") & "M", IF(_totalComments >= 1E3, FORMAT(_totalComments / 1E3, "0.0") & "K", FORMAT(_totalComments, "0"))))
 			VAR _pvFmt = IF(_peakViews >= 1E9, FORMAT(_peakViews / 1E9, "0.00") & "B", IF(_peakViews >= 1E6, FORMAT(_peakViews / 1E6, "0.0") & "M", IF(_peakViews >= 1E3, FORMAT(_peakViews / 1E3, "0.0") & "K", FORMAT(_peakViews, "0"))))
 			// KPI bars: share of the unfiltered total, so they shrink when a slicer is applied
-			VAR _allViews    = CALCULATE([Total Views], ALL(channel_summary))
-			VAR _allLikes    = CALCULATE([Total Likes], ALL(channel_summary))
-			VAR _allComments = CALCULATE([Total Comments], ALL(channel_summary))
+			VAR _allViews    = CALCULATE([Total Views], ALL(category_summary))
+			VAR _allLikes    = CALCULATE([Total Likes], ALL(category_summary))
+			VAR _allComments = CALCULATE([Total Comments], ALL(category_summary))
 			VAR _lrFmt = FORMAT(_likeRate, "0.00") & "%"
 			VAR _engFmt = FORMAT(_avgEng, "0.00") & "%"
-			VAR _nCats = COUNTROWS(VALUES(channel_summary[category_name]))
+			VAR _nCats = COUNTROWS(VALUES(category_summary[category_name]))
 			VAR _nVids = _totalVideos
 			
 			VAR _catTbl =
 			    ADDCOLUMNS(
 			        TOPN(10,
-			            SUMMARIZE(channel_summary, channel_summary[category_name], "_v", SUM(channel_summary[total_views])),
+			            SUMMARIZE(category_summary, category_summary[category_name], "_v", SUM(category_summary[total_views])),
 			            [_v], DESC
 			        ),
-			        "_pct", ROUND(DIVIDE([_v], MAXX(SUMMARIZE(channel_summary, channel_summary[category_name], "_mv", SUM(channel_summary[total_views])), [_mv])) * 100, 0),
+			        "_pct", ROUND(DIVIDE([_v], MAXX(SUMMARIZE(category_summary, category_summary[category_name], "_mv", SUM(category_summary[total_views])), [_mv])) * 100, 0),
 			        "_fmt", IF([_v] >= 1E9, FORMAT([_v] / 1E9, "0.00") & "B", IF([_v] >= 1E6, FORMAT([_v] / 1E6, "0.0") & "M", IF([_v] >= 1E3, FORMAT([_v] / 1E3, "0.0") & "K", FORMAT([_v], "0"))))
 			    )
 			
 			VAR _engTbl =
 			    ADDCOLUMNS(
 			        TOPN(10,
-			            SUMMARIZE(channel_summary, channel_summary[category_name], "_e", [Engagement Rate %]),
+			            SUMMARIZE(category_summary, category_summary[category_name], "_e", [Engagement Rate %]),
 			            [_e], DESC
 			        ),
-			        "_pct", ROUND(DIVIDE([_e], MAXX(SUMMARIZE(channel_summary, channel_summary[category_name], "_me", [Engagement Rate %]), [_me])) * 100, 0),
+			        "_pct", ROUND(DIVIDE([_e], MAXX(SUMMARIZE(category_summary, category_summary[category_name], "_me", [Engagement Rate %]), [_me])) * 100, 0),
 			        "_col", IF([_e] >= 7, "#FF0000", IF([_e] >= 5, "#FF8800", "#FFAA00"))
 			    )
 			
 			VAR _sentTbl =
 			    ADDCOLUMNS(
 			        TOPN(10,
-			            SUMMARIZE(channel_summary, channel_summary[category_name], "_s", [Positive Sentiment %]),
+			            SUMMARIZE(category_summary, category_summary[category_name], "_s", [Positive Sentiment %]),
 			            [_s], DESC
 			        ),
 			        "_col", IF([_s] >= 35, "#1D9E75", IF([_s] >= 25, "#4CAF8A", "#80C4A8"))
@@ -132,21 +132,21 @@ table _Measures
 			
 			VAR _catRows = CONCATENATEX(
 			    _catTbl,
-			    "<div class='bar-row'><div class='row-label'>" & channel_summary[category_name] & "</div><div class='row-track'><div class='row-fill' style='width:" & [_pct] & "%;background:#FF0000'></div></div><div class='row-val'>" & [_fmt] & "</div></div>",
+			    "<div class='bar-row'><div class='row-label'>" & category_summary[category_name] & "</div><div class='row-track'><div class='row-fill' style='width:" & [_pct] & "%;background:#FF0000'></div></div><div class='row-val'>" & [_fmt] & "</div></div>",
 			    "", [_v], DESC
 			)
 			VAR _catSection = "<div class='section'><div class='stitle'>Top 10 categories by views</div>" & _catRows & "</div>"
 			
 			VAR _engRows = CONCATENATEX(
 			    _engTbl,
-			    "<div class='bar-row'><div class='row-label'>" & channel_summary[category_name] & "</div><div class='row-track'><div class='row-fill' style='width:" & [_pct] & "%;background:" & [_col] & "'></div></div><div class='row-val' style='color:" & [_col] & "'>" & FORMAT([_e],"0.00") & "%</div></div>",
+			    "<div class='bar-row'><div class='row-label'>" & category_summary[category_name] & "</div><div class='row-track'><div class='row-fill' style='width:" & [_pct] & "%;background:" & [_col] & "'></div></div><div class='row-val' style='color:" & [_col] & "'>" & FORMAT([_e],"0.00") & "%</div></div>",
 			    "", [_e], DESC
 			)
 			VAR _engSection = "<div class='section'><div class='stitle'>Top engagement rates</div>" & _engRows & "</div>"
 			
 			VAR _sentRows = CONCATENATEX(
 			    _sentTbl,
-			    "<div class='bar-row'><div class='row-label'>" & channel_summary[category_name] & "</div><div class='row-track'><div class='row-fill' style='width:" & ROUND(DIVIDE([_s], _maxSent) * 100, 0) & "%;background:" & [_col] & "'></div></div><div class='row-val' style='color:" & [_col] & "'>" & FORMAT([_s],"0.0") & "%</div></div>",
+			    "<div class='bar-row'><div class='row-label'>" & category_summary[category_name] & "</div><div class='row-track'><div class='row-fill' style='width:" & ROUND(DIVIDE([_s], _maxSent) * 100, 0) & "%;background:" & [_col] & "'></div></div><div class='row-val' style='color:" & [_col] & "'>" & FORMAT([_s],"0.0") & "%</div></div>",
 			    "", [_s], DESC
 			)
 			VAR _sentSection = "<div class='section'><div class='stitle'>Happiest audiences — positive sentiment</div>" & _sentRows & "<div class='sent-note'>% of comments classified as positive sentiment per category.</div></div>"

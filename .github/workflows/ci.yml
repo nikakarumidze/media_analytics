@@ -30,5 +30,8 @@ jobs:
       - name: Build and test
         run: dbt build
 
-      - name: Source freshness
+      # Demonstration only: the files have no load timestamp, so freshness uses
+      # the file's modified time, which in CI is the checkout time (always passes).
+      # This step only proves the freshness configuration parses and runs.
+      - name: Source freshness (configuration check only)
         run: dbt source freshness

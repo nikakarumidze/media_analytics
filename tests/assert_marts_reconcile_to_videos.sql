@@ -1,5 +1,5 @@
 -- Every view, like and rated comment in int_video_performance must be counted
--- exactly once in mart_channel_summary. A mismatch means a join or filter
+-- exactly once in mart_category_summary. A mismatch means a join or filter
 -- dropped or duplicated rows. Returns failing rows only.
 
 with source_totals as (
@@ -15,7 +15,7 @@ mart_totals as (
         sum(total_views) as views,
         sum(total_likes) as likes,
         sum(total_rated_comments) as rated_comments
-    from {{ ref('mart_channel_summary') }}
+    from {{ ref('mart_category_summary') }}
 )
 
 select

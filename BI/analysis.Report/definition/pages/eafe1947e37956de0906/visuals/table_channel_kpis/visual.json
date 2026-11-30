@@ -20,13 +20,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "channel_summary"
+                      "Entity": "category_summary"
                     }
                   },
                   "Property": "category_name"
                 }
               },
-              "queryRef": "channel_summary.category_name",
+              "queryRef": "category_summary.category_name",
               "nativeQueryRef": "Category Name",
               "displayName": "Category Name"
             },
@@ -35,13 +35,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "channel_summary"
+                      "Entity": "category_summary"
                     }
                   },
                   "Property": "total_videos"
                 }
               },
-              "queryRef": "channel_summary.total_videos",
+              "queryRef": "category_summary.total_videos",
               "nativeQueryRef": "Total Videos",
               "displayName": "Total Videos"
             },
@@ -50,13 +50,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "channel_summary"
+                      "Entity": "category_summary"
                     }
                   },
                   "Property": "total_views"
                 }
               },
-              "queryRef": "channel_summary.total_views",
+              "queryRef": "category_summary.total_views",
               "nativeQueryRef": "Total vews",
               "displayName": "Total vews"
             },
@@ -65,13 +65,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "channel_summary"
+                      "Entity": "category_summary"
                     }
                   },
                   "Property": "total_likes"
                 }
               },
-              "queryRef": "channel_summary.total_likes",
+              "queryRef": "category_summary.total_likes",
               "nativeQueryRef": "Total likes",
               "displayName": "Total likes"
             },
@@ -110,13 +110,13 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "channel_summary"
+                      "Entity": "category_summary"
                     }
                   },
                   "Property": "peak_video_views"
                 }
               },
-              "queryRef": "channel_summary.peak_video_views",
+              "queryRef": "category_summary.peak_video_views",
               "nativeQueryRef": "Peak Video Views",
               "displayName": "Peak Video Views"
             }
@@ -130,7 +130,7 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "channel_summary"
+                    "Entity": "category_summary"
                   }
                 },
                 "Property": "total_views"

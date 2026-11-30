@@ -25,7 +25,9 @@ sources:
             read_csv('{{ env_var("MEDIA_ANALYTICS_DATA_DIR", "data/sample") }}/videos-stats.csv',
             header = true, all_varchar = true,
             names = ['source_row_num', 'title', 'video_id', 'published_at', 'keyword', 'likes', 'comments', 'views'])
-          # The files carry no load timestamp; the file's modified time is when it landed.
+          # DEMONSTRATION PATTERN: the files carry no load timestamp, so this uses the
+          # file's modified time. In CI that is the checkout time, so it always passes.
+          # With a real loader, use loaded_at_field on its load timestamp instead.
           loaded_at_query: >-
             select max(last_modified)
             from read_blob('{{ env_var("MEDIA_ANALYTICS_DATA_DIR", "data/sample") }}/videos-stats.csv')

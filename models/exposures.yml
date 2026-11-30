@@ -8,11 +8,11 @@ exposures:
     url: https://github.com/nikakarumidze/media_analytics/tree/main/BI
     description: >
       Power BI report (BI/analysis.pbip) with three pages: Dashboard, Top
-      Content and Channel Summary. Imports both marts from the DuckDB file
+      Content and Category Summary. Imports both marts from the DuckDB file
       through the DuckDBPath parameter. Rates are DAX measures that divide the
       mart's summed components; they never average the mart's rate columns.
     depends_on:
-      - ref('mart_channel_summary')
+      - ref('mart_category_summary')
       - ref('mart_top_content')
     owner:
       name: nikakarumidze
